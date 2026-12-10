@@ -1,11 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Manrope:wght@300;400;600;700&family=Noto+Serif+Display:wght@400;600&display=swap');
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
-/* Animation */
+body {
+  background-color: var(--navy);
+}
 
+/* Animation d'apparition */
 .fade-in-section {
   opacity: 0;
   transform: translateY(10vh);
@@ -19,16 +21,23 @@ html {
   visibility: visible;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in-section {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+}
+
 .App {
-  font-family: var(--font-main);
+  font-family: var(--font);
   background-color: var(--navy);
   display: flex;
   margin: auto;
-  min-height: 100vh;
-}
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
 }
 
 a {
@@ -36,104 +45,84 @@ a {
   color: var(--green-bright) !important;
 }
 
+::selection {
+  background: var(--lightest-navy);
+}
+
+:focus-visible {
+  outline: 1px dashed var(--green-bright);
+  outline-offset: 3px;
+}
+
 #content {
-  margin-left: 250px;
-  width: calc(100vw - 250px);
+  width: 100vw;
   overflow-x: hidden;
   overflow-y: hidden;
-  box-sizing: border-box;
 }
 
-#content > div,
-#content > section {
-  padding: 80px 10%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  position: relative;
-}
-
-#content > div > *,
-#content > section > * {
+/* Toutes les sections partagent la même largeur et le même espacement */
+.section {
+  min-height: 50vh;
+  margin: auto;
   max-width: 1000px;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  width: 100%;
+  padding: 100px 0 0;
 }
 
-#content > :nth-child(even),
-#content > :nth-child(odd) {
-  background-color: var(--navy);
-}
-
-/* Removed section divider */
-/* Specific adjustment for intro so it doesn't add to existing padding too much */
-#intro {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-.rs-steps-horizontal .rs-steps-item-content {
-  text-align: left;
-}
-
-::selection {
-  background: var(--lightest-navy); /* WebKit/Blink Browsers */
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font-size: calc(10px + 2vmin);
-}
-
+/* Titre de section + trait (identique partout) */
 .section-header {
   display: flex;
+  align-items: center;
   padding-bottom: 42px;
-  width: 100%;
 }
 
 .section-header::after {
   content: "";
   display: block;
   width: 300px;
-  margin-top: 39px;
   height: 1px;
   margin-left: 20px;
   background-color: var(--lightest-navy);
 }
 
 .section-title {
-  font-family: var(--font-title);
+  font-family: var(--font);
   color: var(--lightest-slate);
   font-size: 46px;
-  font-weight: 600;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Puces ▹ (technos, missions) */
+.arrow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arrow-list li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--slate);
+}
+
+.arrow-list li::before {
+  content: "▹";
+  color: var(--green-bright);
+  position: absolute;
+  left: 0;
+}
+
+@media only screen and (max-width: 1060px) {
+  .section {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
 }
 
 @media only screen and (max-width: 600px) {
-  .App {
-    flex-direction: column;
-    padding: 40px 24px;
-  }
-
-  #content {
-    padding: 10px 10px;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .section-header {
-    width: unset;
+  .section {
+    padding: 72px 24px 0;
   }
 
   .section-header::after {
@@ -141,6 +130,6 @@ a {
   }
 
   .section-title {
-    font-size: 29px;
+    font-size: 34px;
   }
 }

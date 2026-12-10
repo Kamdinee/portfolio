@@ -1,116 +1,127 @@
-#experience {
-  min-height: 50vh;
-  padding-top: 100px;
+.joblist {
+  --tab-h: 44px;
+  display: flex;
+  gap: 32px;
+  min-height: 320px;
 }
 
-.joblist-job-title {
-  font-family: var(--font-title);
-  font-size: 32px;
-  font-weight: 600;
+/* Onglets à gauche, trait vertical à droite (design d'origine) */
+.joblist-tabs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--lightest-navy);
+}
+
+.joblist-tab {
+  height: var(--tab-h);
+  min-width: 150px;
+  padding: 0 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-family: var(--font);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lightest-slate);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.joblist-tab:hover,
+.joblist-tab.is-active {
+  color: var(--green-bright);
+}
+
+.joblist-indicator {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 2px;
+  height: var(--tab-h);
+  background-color: var(--green-bright);
+  transform: translateY(calc(var(--active) * var(--tab-h)));
+  transition: transform 0.25s ease;
+}
+
+.joblist-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.joblist-heading {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.joblist-job-title,
+.joblist-job-company {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: bold;
   color: var(--lightest-slate);
 }
 
 .joblist-job-company {
-  font-family: var(--font-main);
-  font-size: 26px;
   color: var(--green-bright);
-  font-weight: bold;
 }
 
 .joblist-duration {
-  font-family: var(--font-main);
-  font-size: 20px;
-  color: var(--slate);
-}
-
-#vertical-tabpanel {
-  margin-top: -28px;
-  padding-left: 25px;
-}
-
-.MuiTab-wrapper {
+  font-family: var(--font);
   font-size: 18px;
-  text-align: left;
-  align-items: flex-start !important;
-  font-family: var(--font-main);
-}
-
-.MuiButtonBase-root {
-  outline: none !important;
-  color: var(--lightest-slate) !important;
-}
-
-.PrivateTabIndicator-colorSecondary-5 {
-  background-color: var(--experience-indicator) !important;
-}
-.jss5 {
-  background-color: var(--experience-indicator) !important;
-}
-.makeStyles-tabs-2 {
-  border-right: 1px solid var(--lightest-slate) !important;
-}
-#experience .MuiTab-root {
-  padding: 6px 20px;
-}
-.MuiButtonBase-root:focus {
-  color: var(--green-bright) !important;
-}
-
-ul {
-  list-style: none;
-  margin-left: -40px;
-}
-
-.job-description li::before {
-  content: "▹    ";
-  color: var(--green-bright);
-  position: absolute;
-  left: 0;
-}
-
-.job-description li {
-  position: relative;
-  padding-left: 30px;
-  padding-bottom: 20px;
-  font-size: 22px;
   color: var(--slate);
+  margin-top: 4px;
 }
 
 .job-description {
-  padding-top: 24px;
+  padding-top: 20px !important;
   max-width: 650px;
-  font-family: var(--font-main);
-  font-size: 22px;
+  font-family: var(--font);
 }
 
-.job-description a,
-.job-description b {
+.job-description li {
+  padding-bottom: 14px;
   font-size: 19px;
-  font-weight: bold;
+  line-height: 1.4;
 }
 
 @media only screen and (max-width: 600px) {
-  #experience {
-    padding-left: unset;
-    padding-right: unset;
-  }
-
-  .jss1 {
-    height: unset !important;
-    flex-direction: column !important;
-  }
-
-  .makeStyles-root-1 {
-    height: unset !important;
-    width: unset;
+  .joblist {
     flex-direction: column;
+    gap: 24px;
+    min-height: unset;
   }
 
-  .joblist-job-title {
-    font-size: 22px;
+  .joblist-tabs {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid var(--lightest-navy);
   }
 
+  .joblist-tab {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .joblist-indicator {
+    top: auto;
+    bottom: -1px;
+    right: auto;
+    left: 0;
+    height: 2px;
+    width: calc(100% / var(--count));
+    transform: translateX(calc(var(--active) * 100%));
+  }
+
+  .joblist-job-title,
   .joblist-job-company {
-    font-size: 22px;
+    font-size: 23px;
+  }
+
+  .job-description li {
+    font-size: 17px;
   }
 }

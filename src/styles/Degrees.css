@@ -1,36 +1,16 @@
-/* === SECTION : même largeur que #about et #experience === */
-#degrees {
-  min-height: 50vh;
-  padding-top: 100px;
-}
-
-/* === TITRE "Degrees" + trait à droite (comme About) === */
-.degrees-title {
-  font-family: "Inter", sans-serif;
-  font-size: 43px;
-  font-weight: bold;
-  color: var(--lightest-slate);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 40px;
-}
-
-.degrees-line {
-  flex: 0.33;
-  height: 1px;
-  background-color: var(--lightest-navy);
-}
-
-/* === UNE LIGNE DE DIPLÔME === */
 .degree-row {
   display: flex;
   align-items: flex-start;
   gap: 24px;
   padding: 24px 0;
+  border-bottom: 1px solid var(--lightest-navy);
 }
 
-/* === CARRÉ À GAUCHE (LOGO / BAC) === */
+.degree-row:last-child {
+  border-bottom: none;
+}
+
+/* Carré à gauche (logo / icône du bac) */
 .degree-icon-box {
   width: 130px;
   height: 130px;
@@ -47,30 +27,38 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
 }
 
-/* icône bac */
+.degree-icon-box.is-contain {
+  padding: 14px;
+}
+
+.degree-icon-box.is-contain .degree-img {
+  object-fit: contain;
+}
+
 .degree-bac-icon {
   width: 64px;
   height: 64px;
   color: var(--green-bright);
 }
 
-/* === CONTENU TEXTE À DROITE === */
+/* Texte à droite */
 .degree-content {
   flex: 1;
-  font-family: "Inter", sans-serif;
+  min-width: 0;
+  font-family: var(--font);
+  padding-top: 6px;
 }
 
-/* titre du diplôme */
 .degree-name {
   display: flex;
   align-items: center;
-  font-size: 22px;
-  font-weight: 600;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: bold;
   color: var(--lightest-slate);
-  margin-bottom: 8px;
+  margin: 0 0 6px;
 }
 
 .degree-title-icon {
@@ -78,36 +66,68 @@
   height: 20px;
   color: var(--green-bright);
   margin-right: 10px;
+  flex-shrink: 0;
 }
 
-/* === LIGNE "Computer Services..." === */
-/* on la décale un peu pour l’aligner avec les lignes location + calendrier */
+.degree-field,
+.degree-sub {
+  margin-left: 30px;
+}
+
 .degree-field {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--light-slate);
-  margin-bottom: 10px;
-  margin-left: 28px; /* décalage demandé */
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
-/* === LIGNES AVEC LOCATION + CALENDRIER === */
 .degree-sub {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-  margin-left: 28px; /* même décalage que la ligne du dessus */
-  color: var(--light-slate);
+  margin-bottom: 4px;
+  font-size: 17px;
+  color: var(--slate);
 }
 
 .sub-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   color: var(--green-bright);
+  flex-shrink: 0;
 }
 
-/* === SÉPARATEUR ENTRE LES BLOCS === */
-.degree-divider {
-  height: 1px;
-  background-color: var(--lightest-navy);
-  margin: 18px 0;
+@media only screen and (max-width: 600px) {
+  .degree-row {
+    gap: 16px;
+  }
+
+  .degree-icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+  }
+
+  .degree-icon-box.is-contain {
+    padding: 8px;
+  }
+
+  .degree-bac-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .degree-name {
+    font-size: 20px;
+    align-items: flex-start;
+  }
+
+  .degree-title-icon {
+    display: none;
+  }
+
+  .degree-field,
+  .degree-sub {
+    margin-left: 0;
+  }
 }

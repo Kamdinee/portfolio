@@ -1,32 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
 import "../styles/Credits.css";
-import FadeInSection from "./FadeInSection";
+import { LanguageContext } from "../LanguageContext";
 
-class Credits extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      expanded: true,
-      activeKey: "1"
-    };
-    this.handleSelect = this.handleSelect.bind(this);
-  }
-  handleSelect(eventKey) {
-    this.setState({
-      activeKey: eventKey
-    });
-  }
-  render() {
-    return (
-      <FadeInSection>
-        <div id="credits">
-          <div className="ending-credits">
-            <div>Personal portfolio inspired by Gazi Jarin. </div>
-          </div>
-        </div>
-      </FadeInSection>
-    );
-  }
+export default function Credits() {
+  const { t } = useContext(LanguageContext);
+  return (
+    <footer id="credits">
+      <div className="ending-credits">
+        {t("footer.inspired")}{" "}
+        <a href="https://github.com/gazijarin/Gazi" target="_blank" rel="noopener noreferrer">
+          Gazi Jarin
+        </a>
+        .
+      </div>
+    </footer>
+  );
 }
-
-export default Credits;

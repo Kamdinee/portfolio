@@ -1,119 +1,53 @@
 import React, { useContext } from "react";
 import FadeInSection from "./FadeInSection";
+import SectionHeader from "./SectionHeader";
 import { GraduationCap, MapPin, Calendar } from "lucide-react";
 import { LanguageContext } from "../LanguageContext";
-
 import "../styles/Degrees.css";
+
+const DEGREES = [
+  { id: "iut", logo: "/assets/logoiut.png", contain: true, place: "IUT Nancy-Charlemagne — Nancy, France" },
+  { id: "chopin", logo: "/assets/logochopin.jpeg", place: "Frédéric Chopin High School — Nancy, France" },
+  { id: "idmc", logo: "/assets/logoidmc.jpg", place: "Institute of Digital Sciences (IDMC) — Nancy, France" },
+  { id: "bac", place: "Jacques Callot High School — Nancy, France" },
+];
 
 export default function Degrees() {
   const { t } = useContext(LanguageContext);
-  
+
   return (
-    <section id="degrees">
+    <section id="degrees" className="section">
       <FadeInSection>
-        <h2 className="degrees-title">
-          {t("degrees.title")}
-          <span className="degrees-line"></span>
-        </h2>
+        <SectionHeader title={t("degrees.title")} />
 
-        {/* ========== 1 • CHOPIN ========== */}
-        <div className="degree-row">
-          <div className="degree-icon-box">
-            {/* tu peux garder /assets, ça marche très bien */}
-            <img
-              src="/assets/logochopin.jpeg"
-              alt="Chopin Logo"
-              className="degree-img"
-            />
-          </div>
-
-          <div className="degree-content">
-            <h3 className="degree-name">
-              <GraduationCap className="degree-title-icon" />
-              {t("deg.chopin.title")}
-            </h3>
-
-            <p className="degree-field">
-              {t("deg.chopin.desc")}
-            </p>
-
-            <div className="degree-sub">
-              <MapPin className="sub-icon" />
-              Lycée Frédéric Chopin — Nancy, France
+        {DEGREES.map((d) => (
+          <div className="degree-row" key={d.id}>
+            <div className={`degree-icon-box ${d.contain ? "is-contain" : ""}`}>
+              {d.logo ? (
+                <img src={d.logo} alt="" className="degree-img" />
+              ) : (
+                <GraduationCap className="degree-bac-icon" />
+              )}
             </div>
 
-            <div className="degree-sub">
-              <Calendar className="sub-icon" />
-              {t("deg.chopin.date")}
+            <div className="degree-content">
+              <h3 className="degree-name">
+                <GraduationCap className="degree-title-icon" />
+                {t(`deg.${d.id}.title`)} – {t(`deg.${d.id}.status`)}
+              </h3>
+              <p className="degree-field">{t(`deg.${d.id}.desc`)}</p>
+              <div className="degree-sub">
+                <MapPin className="sub-icon" />
+                {d.place}
+              </div>
+              <div className="degree-sub">
+                <Calendar className="sub-icon" />
+                {t(`deg.${d.id}.date`)}
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className="degree-divider" />
-
-        {/* ========== 2 • IDMC ========== */}
-        <div className="degree-row">
-          <div className="degree-icon-box">
-            <img
-              src="/assets/logoidmc.jpg"
-              alt="IDMC Logo"
-              className="degree-img"
-            />
-          </div>
-
-          <div className="degree-content">
-            <h3 className="degree-name">
-              <GraduationCap className="degree-title-icon" />
-              {t("deg.idmc.title")}
-            </h3>
-
-            <p className="degree-field">
-              {t("deg.idmc.desc")}
-            </p>
-
-            <div className="degree-sub">
-              <MapPin className="sub-icon" />
-              Institut des Sciences du Digital (IDMC) — Nancy, France
-            </div>
-
-            <div className="degree-sub">
-              <Calendar className="sub-icon" />
-              {t("deg.idmc.date")}
-            </div>
-          </div>
-        </div>
-
-        <div className="degree-divider" />
-
-        {/* ========== 3 • BAC ========== */}
-        <div className="degree-row">
-          <div className="degree-icon-box">
-            <GraduationCap className="degree-bac-icon" />
-          </div>
-
-          <div className="degree-content">
-            <h3 className="degree-name">
-              <GraduationCap className="degree-title-icon" />
-              {t("deg.bac.title")}
-            </h3>
-
-            <p className="degree-field">
-              {t("deg.bac.desc")}
-            </p>
-
-            <div className="degree-sub">
-              <MapPin className="sub-icon" />
-              Lycée Jacques Callot — Nancy, France
-            </div>
-
-            <div className="degree-sub">
-              <Calendar className="sub-icon" />
-              {t("deg.bac.date")}
-            </div>
-          </div>
-        </div>
+        ))}
       </FadeInSection>
     </section>
   );
 }
-    

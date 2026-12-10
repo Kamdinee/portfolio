@@ -8,20 +8,7 @@ import { LanguageContext } from "../LanguageContext";
 
 class Intro extends React.Component {
   static contextType = LanguageContext;
-  constructor() {
-    super();
-    this.state = {
-      expanded: true,
-      activeKey: "1",
-      visible: true,
-    };
-    this.handleSelect = this.handleSelect.bind(this);
-  }
-  handleSelect(eventKey) {
-    this.setState({
-      activeKey: eventKey,
-    });
-  }
+
   componentDidMount() {
     document.body.classList.add("not-loaded");
     this.timeoutId = setTimeout(() => {
@@ -41,16 +28,14 @@ class Intro extends React.Component {
         <FractalTree />
         <Typist avgTypingDelay={120}>
           <span className="intro-title">
-            {t("intro.salut")}
+            {"hi, i'm "}
             <span className="intro-name">{"kamdine"}</span>
             {"."}
           </span>
         </Typist>
         <FadeInSection>
-          <div className="intro-subtitle" style={{ marginTop: "10px" }}>{t("intro.et")}</div>
-          <div className="intro-desc">
-            {t("intro.desc")}
-          </div>
+          <div className="intro-subtitle">{t("intro.et")}</div>
+          <div className="intro-desc">{t("intro.desc")}</div>
         </FadeInSection>
       </div>
     );

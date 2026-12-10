@@ -1,178 +1,183 @@
-#projects {
-  padding-top: 100px;
-  min-height: 50vh;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(300px, 1fr));
-  grid-gap: 10px;
-}
-
-@media (max-width: 1080px) {
-  .projects-grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  }
-}
-
-.projects-card {
-  position: relative;
-  cursor: default;
-  display: flex;
-  flex-direction: column;
-  /* align-items: flex-start; */
-  height: 100%;
-  padding: 2.2rem 2rem;
-  background-color: var(--card-bg);
-  border-radius: 16px;
-  box-shadow: 0 8px 30px var(--card-shadow);
-  transition: transform 0.3s ease, background-color 0.3s ease;
-}
-
-.projects-card:hover {
-  transform: translateY(-7px);
-  background-color: var(--card-bg-hover);
-}
-
-.card-header {
-  margin-top: -20px;
-  display: flex;
-  padding: 1.25em 0 !important;
-  flex-direction: row;
-  justify-content: space-between;
-  border-bottom: none !important;
-  background-color: transparent !important;
-}
-
-.folder-icon {
-  color: var(--green-bright);
-}
-
-.github-icon {
-  margin-top: 6px;
-}
-
-.github-icon:hover {
-  color: var(--green-bright);
-}
-
-.open-icon {
-  margin-left: 10px;
-}
-
-.card-title {
-  font-family: var(--font-title);
-  color: var(--lightest-slate);
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.card-desc {
-  font-family: var(--font-main);
-  color: var(--slate);
-  font-size: 20px;
-  line-height: 1.6;
-  padding-bottom: 40px;
-}
-
-.card-tech {
-  font-family: var(--font-main);
-  font-weight: 600;
-  color: var(--slate);
-  font-size: 18px;
-}
-
-/* Spotlight carousel */
-.carousel.slide {
+/* ===== Carrousel des projets phares ===== */
+.spotlight.carousel.slide {
   max-width: 1000px;
   margin: 0 auto;
   padding-bottom: 60px;
 }
 
-.carousel-inner {
+.spotlight .carousel-inner {
   height: 500px;
   border-radius: 24px;
+  background-color: var(--navy);
   box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
 }
 
-.carousel-inner:hover {
-  transform: scale(1.01);
-}
-
-.carousel img {
-  object-fit: cover;
+.spotlight .carousel-item {
   height: 100%;
-  width: 100%;
-  opacity: 0.9;
-  filter: brightness(0.35);
-  /* Assombrit l'image pour que le texte reste lisible */
 }
 
-.carousel-caption {
-  font-family: "Inter", sans-serif;
-  max-width: 500px;
-  right: unset !important;
-  left: 25% !important;
+.spotlight .carousel-item img {
+  object-fit: cover;
+  object-position: top center;
+  height: 100%;
+  opacity: 0.18;
+}
+
+.spotlight .carousel-caption {
+  font-family: var(--font);
+  left: 50% !important;
+  right: auto !important;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(560px, 80%);
+  padding: 0;
   user-select: none;
-  /* Laissons Bootstrap gérer le bottom par défaut comme dans le vrai code */
 }
 
-/* ---- RÉGLAGE DE LA HAUTEUR (HAUT/BAS) POUR CHAQUE PROJET ---- */
-/* Modifiez le "bottom" ou "top" pour monter ou descendre le texte d'un projet */
-
-/* Projet 1 (Agora Web) */
-.carousel-caption.caption-1 {
-  /* Modifiez cette valeur ! Plus elle est haute, plus le texte monte. */
-  bottom: 25% !important;
-}
-
-/* Projet 2 (Miratlas) */
-.carousel-caption.caption-2 {
-  bottom: 16% !important;
-}
-
-/* Projet 3 */
-.carousel-caption.caption-3 {
-  bottom: 2% !important;
-}
-
-/* ------------------------------------------------------------- */
-
-.carousel-caption h3 {
-  font-size: 30px;
-  /* Baisse de 38px à 30px */
+.spotlight .carousel-caption h3 {
+  font-family: var(--font);
+  font-size: 38px;
   font-weight: bold;
   color: var(--lightest-slate);
 }
 
-.carousel-caption p {
-  font-family: "Inter", sans-serif;
+.spotlight .carousel-caption p {
+  font-family: var(--font);
   font-weight: bold;
-  font-size: 14px;
-  /* Baisse de 18px à 14px */
+  font-size: 19px;
+  line-height: 1.35;
   color: var(--lightest-slate);
+  margin-bottom: 8px;
 }
 
-.carousel-caption p.techStack {
-  font-family: "Inter", sans-serif;
-  font-size: 11px;
-  /* Baisse de 14px à 11px */
-  font-weight: bold;
+.spotlight .carousel-caption p.techStack {
+  font-size: 15px;
+  text-transform: uppercase;
   color: var(--green-bright);
+  margin-bottom: 12px;
 }
 
-.carousel-indicators .active {
+.spotlight .external-links {
+  justify-content: center;
+}
+
+.spotlight .carousel-indicators {
+  bottom: 0;
+  margin-bottom: 20px;
+}
+
+.spotlight .carousel-indicators li {
+  background-color: var(--slate);
+}
+
+.spotlight .carousel-indicators .active {
   background-color: var(--green-bright);
 }
 
+.spotlight .carousel-control-prev,
+.spotlight .carousel-control-next {
+  bottom: 60px;
+}
+
+/* ===== Autres projets ===== */
+.projects-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 10px;
+}
+
+.projects-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 1.75rem;
+  background-color: var(--light-navy);
+  border-radius: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.projects-card:hover {
+  background-color: var(--lightest-navy);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 20px !important;
+  background: none !important;
+  border-bottom: none !important;
+}
+
+.folder-icon {
+  color: var(--green-bright);
+  display: inline-flex;
+}
+
+.external-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ext-link {
+  display: inline-flex;
+  color: var(--lightest-slate) !important;
+  transition: color 0.2s ease;
+}
+
+.ext-link:hover {
+  color: var(--green-bright) !important;
+}
+
+.card-title {
+  font-family: var(--font);
+  color: var(--lightest-slate);
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-family: var(--font);
+  color: var(--slate);
+  font-size: 18px;
+  line-height: 1.4;
+  padding-bottom: 32px;
+  flex-grow: 1;
+}
+
+.card-tech {
+  font-family: var(--font);
+  color: var(--slate);
+  font-size: 16px;
+}
+
+@media (max-width: 1060px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media only screen and (max-width: 600px) {
-  #projects {
-    height: unset;
-    padding-left: unset;
-    padding-right: unset;
+  .projects-grid {
+    grid-template-columns: 1fr;
   }
 
-  .carousel {
-    display: none;
+  .spotlight .carousel-inner {
+    height: 380px;
+  }
+
+  .spotlight .carousel-caption h3 {
+    font-size: 30px;
+  }
+
+  .spotlight .carousel-caption p {
+    font-size: 16px;
   }
 }
