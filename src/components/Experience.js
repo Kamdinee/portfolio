@@ -8,7 +8,7 @@ import { LanguageContext } from "../LanguageContext";
 export default function Experience() {
   const { t } = useContext(LanguageContext);
   return (
-    <section id="experience">
+    <section id="experience" className="section">
       <FadeInSection>
         <SectionHeader title={t("exp.title")} />
         <JobList />

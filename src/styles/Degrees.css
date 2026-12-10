@@ -1,23 +1,7 @@
-#degrees {
-  min-height: 50vh;
-}
-
-/* Liste en frise chronologique */
-.degrees-list {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
 .degree-row {
-  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 28px;
+  gap: 24px;
   padding: 24px 0;
   border-bottom: 1px solid var(--lightest-navy);
 }
@@ -26,23 +10,17 @@
   border-bottom: none;
 }
 
-/* Logo */
+/* Carré à gauche (logo / icône du bac) */
 .degree-icon-box {
-  position: relative;
-  z-index: 1;
-  width: 96px;
-  height: 96px;
-  flex-shrink: 0;
-  overflow: hidden;
+  width: 130px;
+  height: 130px;
+  background-color: var(--light-navy);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background-color: var(--light-navy);
-}
-
-.degree-icon-box.is-contain {
-  background-color: transparent;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .degree-img {
@@ -51,69 +29,65 @@
   object-fit: cover;
 }
 
-.is-contain .degree-img {
+.degree-icon-box.is-contain {
+  padding: 14px;
+}
+
+.degree-icon-box.is-contain .degree-img {
   object-fit: contain;
 }
 
 .degree-bac-icon {
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   color: var(--green-bright);
 }
 
-/* Texte */
+/* Texte à droite */
 .degree-content {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-main);
-}
-
-.degree-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 6px;
+  font-family: var(--font);
+  padding-top: 6px;
 }
 
 .degree-name {
-  font-family: var(--font-title);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: bold;
   color: var(--lightest-slate);
-  margin: 0;
+  margin: 0 0 6px;
 }
 
-.degree-status {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--slate);
-}
-
-.degree-status.is-current {
+.degree-title-icon {
+  width: 20px;
+  height: 20px;
   color: var(--green-bright);
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.degree-field,
+.degree-sub {
+  margin-left: 30px;
 }
 
 .degree-field {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--slate);
-  margin: 0 0 12px;
-}
-
-.degree-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
+  font-size: 18px;
+  color: var(--light-slate);
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
 .degree-sub {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  color: var(--light-slate);
+  margin-bottom: 4px;
+  font-size: 17px;
+  color: var(--slate);
 }
 
 .sub-icon {
@@ -126,21 +100,34 @@
 @media only screen and (max-width: 600px) {
   .degree-row {
     gap: 16px;
-    padding: 18px 0;
   }
 
   .degree-icon-box {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+  }
+
+  .degree-icon-box.is-contain {
+    padding: 8px;
   }
 
   .degree-bac-icon {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
   }
 
   .degree-name {
-    font-size: 18px;
+    font-size: 20px;
+    align-items: flex-start;
+  }
+
+  .degree-title-icon {
+    display: none;
+  }
+
+  .degree-field,
+  .degree-sub {
+    margin-left: 0;
   }
 }

@@ -15,40 +15,29 @@ const getInitialLang = () => {
 const translations = {
   en: {
     "nav.about": "About",
-    "nav.degrees": "Education",
+    "nav.degrees": "Degrees",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
-    "nav.contact": "Contact",
-    "nav.menu": "Open menu",
-    "nav.close": "Close menu",
 
-    "intro.badge": "BUT3 Computer Science · IUT Nancy-Charlemagne",
-    "intro.salut": "hi, i'm ",
     "intro.et": "and i code sometimes.",
     "intro.desc":
-      "Third-year Computer Science student (BUT, Web & Mobile Development track) at IUT Nancy-Charlemagne. I build clean, minimalist and carefully crafted web experiences where design serves the user.",
-    "intro.cta.projects": "See my projects",
-    "intro.cta.contact": "Get in touch",
+      "I'm a third-year Computer Science student (BUT) at IUT Nancy-Charlemagne, France. Passionate about creating clean, minimalist, and visually appealing websites that combine design and functionality to deliver great user experiences.",
 
-    "about.title": "about",
-    "about.p1.1": "I'm a ",
-    "about.p1.bold1": "third-year BUT Computer Science student, DWM track",
+    "about.title": "About",
+    "about.p1.1": "I am a ",
+    "about.p1.bold1": "third-year BUT Computer Science student (DWM track)",
     "about.p1.2":
-      " at IUT Nancy-Charlemagne, after a BTS SIO (SLAM option). I am looking for ",
-    "about.p1.bold2": "web and mobile development opportunities",
+      " at IUT Nancy-Charlemagne. I am looking for a ",
+    "about.p1.bold2": "12-week end-of-studies internship from April 12, 2027",
     "about.p1.3":
-      " (internship, work-study) to contribute to real projects and keep growing as a ",
+      " around Nancy, in web and mobile development, to contribute to real projects and keep growing as a ",
     "about.p1.bold3": "developer.",
-    "about.tech": "Tech stack",
-    "about.stack.lang": "Languages",
-    "about.stack.front": "Frameworks",
-    "about.stack.tools": "Tools",
+    "about.tech": "Some technologies I have been working with:",
     "about.p2":
-      "Outside of my studies, I have a strong interest in innovation and astronomy. I also love playing video games and watching movies.",
+      "I have already completed two internships: one in front-end in the space industry, the other in full-stack for a charity. Outside of my studies, I have a strong interest in innovation and astronomy, and I enjoy video games and movies.",
 
-    "degrees.title": "education",
-    "deg.current": "Ongoing",
-    "deg.iut.title": "Bachelor of Technology in Computer Science (BUT) — 3rd year",
+    "degrees.title": "Degrees",
+    "deg.iut.title": "Bachelor of Technology in Computer Science (3rd year)",
     "deg.iut.status": "Ongoing",
     "deg.iut.desc": "DWM track — Web & Mobile Development.",
     "deg.iut.date": "Since September 2026",
@@ -67,7 +56,7 @@ const translations = {
     "deg.bac.desc": "Specialization in Mathematics and Life & Earth Sciences.",
     "deg.bac.date": "From 01/09/2018 to 07/07/2021",
 
-    "exp.title": "experience",
+    "exp.title": "Experience",
     "exp.yab.title": "Software Developer @",
     "exp.yab.duration": "JANUARY 2026 - FEBRUARY 2026",
     "exp.yab.desc1":
@@ -92,8 +81,7 @@ const translations = {
     "exp.mir.desc4":
       "Gained experience with Docker, Laravel, and agile collaboration within a team.",
 
-    "proj.title": "projects",
-    "proj.all": "View all projects",
+    "proj.title": "Projects",
     "proj.agora.desc":
       "Application of the AGORA youth club data administration site developed in the 2nd year of BTS.",
     "proj.mir.desc":
@@ -116,55 +104,40 @@ const translations = {
     "links.doc": "Documentation",
     "links.open": "Open the project",
 
-    "contact.title": "contact",
-    "contact.text":
-      "I am open to internship and work-study opportunities in web and mobile development. Feel free to reach out by email or on LinkedIn.",
-    "contact.btn": "Send an email",
-    "footer.inspired": "Design inspired by",
+    "footer.inspired": "Personal portfolio inspired by",
   },
   fr: {
     "nav.about": "Présentation",
     "nav.degrees": "Formations",
     "nav.experience": "Expériences",
     "nav.projects": "Projets",
-    "nav.contact": "Contact",
-    "nav.menu": "Ouvrir le menu",
-    "nav.close": "Fermer le menu",
 
-    "intro.badge": "BUT3 Informatique · IUT Nancy-Charlemagne",
-    "intro.salut": "hi, i'm ",
     "intro.et": "et je code parfois.",
     "intro.desc":
-      "Étudiant en 3ème année de BUT Informatique (parcours Développement Web & Mobile) à l'IUT Nancy-Charlemagne. Je conçois des expériences web propres, minimalistes et soignées, où le design est au service de l'utilisateur.",
-    "intro.cta.projects": "Voir mes projets",
-    "intro.cta.contact": "Me contacter",
+      "Étudiant en 3ème année de BUT Informatique à l'IUT Nancy-Charlemagne. Passionné par la création de sites propres, minimalistes et soignés, qui allient design et fonctionnalité pour offrir une belle expérience utilisateur.",
 
-    "about.title": "présentation",
+    "about.title": "Présentation",
     "about.p1.1": "Je suis étudiant en ",
-    "about.p1.bold1": "3ème année de BUT Informatique, parcours DWM",
+    "about.p1.bold1": "3ème année de BUT Informatique (parcours DWM)",
     "about.p1.2":
-      ", à l'IUT Nancy-Charlemagne, après un BTS SIO option SLAM. Je recherche des ",
-    "about.p1.bold2": "opportunités en développement web et mobile",
+      " à l'IUT Nancy-Charlemagne. Je recherche un ",
+    "about.p1.bold2": "stage de fin d'études de 12 semaines à partir du 12 avril 2027",
     "about.p1.3":
-      " (stage, alternance) pour contribuer à des projets concrets et progresser en tant que ",
+      " autour de Nancy, en développement web et mobile, pour contribuer à de vrais projets et progresser en tant que ",
     "about.p1.bold3": "développeur.",
-    "about.tech": "Technologies",
-    "about.stack.lang": "Langages",
-    "about.stack.front": "Frameworks",
-    "about.stack.tools": "Outils",
+    "about.tech": "Quelques technologies avec lesquelles j'ai travaillé :",
     "about.p2":
-      "En dehors de mes études, j'ai un fort intérêt pour l'innovation et l'astronomie. J'aime aussi jouer aux jeux vidéo et regarder des films.",
+      "J'ai déjà réalisé deux stages : l'un en front-end dans le secteur spatial, l'autre en full-stack pour une association. En dehors de mes études, je m'intéresse à l'innovation et à l'astronomie, et j'aime les jeux vidéo et le cinéma.",
 
-    "degrees.title": "formations",
-    "deg.current": "En cours",
-    "deg.iut.title": "BUT Informatique — 3ème année",
+    "degrees.title": "Formations",
+    "deg.iut.title": "BUT Informatique (3ème année)",
     "deg.iut.status": "En cours",
-    "deg.iut.desc": "Parcours DWM — Développement Web & Mobile.",
+    "deg.iut.desc": "Parcours DWM — Développement Web et Mobile.",
     "deg.iut.date": "Depuis septembre 2026",
-    "deg.chopin.title": "BTS Services Informatiques aux Organisations",
+    "deg.chopin.title": "BTS SIO",
     "deg.chopin.status": "Obtenu",
     "deg.chopin.desc":
-      "Option Solutions Logicielles et Applications Métiers (SLAM).",
+      "Services Informatiques aux Organisations — option Solutions Logicielles et Applications Métiers (SLAM).",
     "deg.chopin.date": "Du 01/09/2024 au 20/05/2026",
     "deg.idmc.title": "Licence MIASHS",
     "deg.idmc.status": "Interrompue",
@@ -177,7 +150,7 @@ const translations = {
       "Spécialités Mathématiques et Sciences de la Vie et de la Terre (SVT).",
     "deg.bac.date": "Du 01/09/2018 au 07/07/2021",
 
-    "exp.title": "expériences",
+    "exp.title": "Expériences",
     "exp.yab.title": "Développeur informatique @",
     "exp.yab.duration": "JANVIER 2026 - FÉVRIER 2026",
     "exp.yab.desc1":
@@ -202,8 +175,7 @@ const translations = {
     "exp.mir.desc4":
       "Acquisition d'expérience avec Docker, Laravel, et la collaboration agile en équipe.",
 
-    "proj.title": "projets",
-    "proj.all": "Voir tous mes projets",
+    "proj.title": "Projets",
     "proj.agora.desc":
       "Application du site d'administration des données de la MJC AGORA développée en 2ème année de BTS.",
     "proj.mir.desc":
@@ -226,11 +198,7 @@ const translations = {
     "links.doc": "Documentation",
     "links.open": "Ouvrir le projet",
 
-    "contact.title": "contact",
-    "contact.text":
-      "Je suis à l'écoute d'opportunités de stage ou d'alternance en développement web et mobile. Vous pouvez me joindre par e-mail ou via LinkedIn.",
-    "contact.btn": "Envoyer un e-mail",
-    "footer.inspired": "Design inspiré de",
+    "footer.inspired": "Portfolio personnel inspiré de",
   },
 };
 

@@ -1,18 +1,15 @@
-#projects {
-  min-height: 50vh;
-}
-
-/* ===== Carrousel des projets phares (style d'origine) ===== */
+/* ===== Carrousel des projets phares ===== */
 .spotlight.carousel.slide {
   max-width: 1000px;
   margin: 0 auto;
-  padding-bottom: 48px;
+  padding-bottom: 60px;
 }
 
 .spotlight .carousel-inner {
   height: 500px;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px -20px var(--card-shadow);
+  border-radius: 24px;
+  background-color: var(--navy);
+  box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
 }
 
 .spotlight .carousel-item {
@@ -23,126 +20,97 @@
   object-fit: cover;
   object-position: top center;
   height: 100%;
-  width: 100%;
+  opacity: 0.18;
 }
 
-.spotlight-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(2, 12, 27, 0.68);
-}
-
-.spotlight-caption.carousel-caption {
+.spotlight .carousel-caption {
+  font-family: var(--font);
   left: 50% !important;
   right: auto !important;
-  bottom: 50% !important;
-  transform: translate(-50%, 50%);
-  width: min(620px, 84%);
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(560px, 80%);
   padding: 0;
-  text-align: center;
   user-select: none;
 }
 
-.spotlight-caption h3 {
-  font-family: var(--font-title);
-  font-size: 40px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 14px;
+.spotlight .carousel-caption h3 {
+  font-family: var(--font);
+  font-size: 38px;
+  font-weight: bold;
+  color: var(--lightest-slate);
 }
 
-.spotlight-desc {
-  font-family: var(--font-main);
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: rgba(230, 241, 255, 0.9);
-  margin-bottom: 10px;
+.spotlight .carousel-caption p {
+  font-family: var(--font);
+  font-weight: bold;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--lightest-slate);
+  margin-bottom: 8px;
 }
 
-.spotlight-stack {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+.spotlight .carousel-caption p.techStack {
+  font-size: 15px;
   text-transform: uppercase;
-  color: #64ffda;
-  margin-bottom: 14px;
-}
-
-[data-theme="light"] .spotlight-stack {
-  color: #e2b496;
+  color: var(--green-bright);
+  margin-bottom: 12px;
 }
 
 .spotlight .external-links {
   justify-content: center;
 }
 
-.spotlight .external-links .ext-link {
-  color: #e6f1ff !important;
-}
-
-.spotlight .external-links .ext-link:hover {
-  color: #64ffda !important;
-}
-
-/* Indicateurs sous l'image */
 .spotlight .carousel-indicators {
   bottom: 0;
-  margin-bottom: 8px;
+  margin-bottom: 20px;
 }
 
 .spotlight .carousel-indicators li {
-  width: 30px;
-  height: 3px;
-  border: none;
-  border-radius: 2px;
   background-color: var(--slate);
-  opacity: 0.6;
 }
 
 .spotlight .carousel-indicators .active {
   background-color: var(--green-bright);
-  opacity: 1;
 }
 
 .spotlight .carousel-control-prev,
 .spotlight .carousel-control-next {
-  bottom: 48px;
-  width: 8%;
-  opacity: 0.7;
+  bottom: 60px;
 }
 
-.spotlight .carousel-control-prev:hover,
-.spotlight .carousel-control-next:hover {
-  opacity: 1;
-}
-
-/* ===== Cartes des autres projets ===== */
+/* ===== Autres projets ===== */
 .projects-grid {
   list-style: none;
-  margin: 32px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-gap: 10px;
 }
 
 .projects-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 32px 28px 28px;
-  border-radius: 14px;
-  background-color: var(--card-bg);
+  padding: 2rem 1.75rem;
+  background-color: var(--light-navy);
+  border-radius: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.projects-card:hover {
+  background-color: var(--lightest-navy);
 }
 
 .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 26px;
-  padding: 0 !important;
+  padding: 0 0 20px !important;
+  background: none !important;
   border-bottom: none !important;
-  background-color: transparent !important;
 }
 
 .folder-icon {
@@ -153,64 +121,63 @@
 .external-links {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .ext-link {
   display: inline-flex;
-  color: var(--green-bright) !important;
-  transition: opacity 0.2s ease;
+  color: var(--lightest-slate) !important;
+  transition: color 0.2s ease;
 }
 
 .ext-link:hover {
-  opacity: 0.75;
+  color: var(--green-bright) !important;
 }
 
 .card-title {
-  font-family: var(--font-title);
+  font-family: var(--font);
   color: var(--lightest-slate);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.35;
-  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.25;
+  margin-bottom: 8px;
 }
 
 .card-desc {
-  font-family: var(--font-main);
+  font-family: var(--font);
   color: var(--slate);
-  font-size: 15.5px;
-  line-height: 1.7;
-  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 1.4;
+  padding-bottom: 32px;
   flex-grow: 1;
 }
 
 .card-tech {
-  font-family: var(--font-main);
-  font-size: 13.5px;
+  font-family: var(--font);
   color: var(--slate);
-  margin: 0;
+  font-size: 16px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1060px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media only screen and (max-width: 700px) {
+@media only screen and (max-width: 600px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
 
   .spotlight .carousel-inner {
-    height: 420px;
+    height: 380px;
   }
 
-  .spotlight-caption h3 {
-    font-size: 28px;
+  .spotlight .carousel-caption h3 {
+    font-size: 30px;
   }
 
-  .spotlight-desc {
-    font-size: 14.5px;
+  .spotlight .carousel-caption p {
+    font-size: 16px;
   }
 }

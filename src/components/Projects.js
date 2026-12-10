@@ -7,12 +7,6 @@ import Carousel from "react-bootstrap/Carousel";
 import ExternalLinks from "./ExternalLinks";
 import { LanguageContext } from "../LanguageContext";
 
-const splitStack = (stack) =>
-  stack
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-
 export default function Projects() {
   const { t } = useContext(LanguageContext);
 
@@ -83,31 +77,17 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects">
+    <section id="projects" className="section">
       <FadeInSection>
-        <SectionHeader
-          title={t("proj.title")}
-          action={
-            <a
-              className="section-action"
-              href="https://github.com/Kamdinee"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("proj.all")}
-              <span aria-hidden="true">→</span>
-            </a>
-          }
-        />
+        <SectionHeader title={t("proj.title")} />
         <Carousel className="spotlight" interval={6000} pause="hover">
           {spotlightProjects.map((p) => (
             <Carousel.Item key={p.title}>
               <img className="d-block w-100" src={p.image} alt={p.title} />
-              <div className="spotlight-overlay" aria-hidden="true" />
-              <Carousel.Caption className="spotlight-caption">
+              <Carousel.Caption>
                 <h3>{p.title}</h3>
-                <p className="spotlight-desc">{p.desc}</p>
-                <p className="spotlight-stack">{splitStack(p.techStack).join(" · ")}</p>
+                <p>{p.desc}</p>
+                <p className="techStack">{p.techStack}</p>
                 <ExternalLinks githubLink={p.link} openLink={p.open} docLink={p.doc} />
               </Carousel.Caption>
             </Carousel.Item>
@@ -117,18 +97,18 @@ export default function Projects() {
 
       <ul className="projects-grid">
         {projects.map((p, i) => (
-          <FadeInSection as="li" delay={`${(i % 3) * 100}ms`} key={p.title}>
-            <article className="projects-card">
+          <FadeInSection as="li" delay={`${(i % 3) + 1}00ms`} key={p.title}>
+            <div className="projects-card">
               <div className="card-header">
                 <div className="folder-icon">
-                  <FolderOpenRoundedIcon style={{ fontSize: 34 }} />
+                  <FolderOpenRoundedIcon style={{ fontSize: 35 }} />
                 </div>
                 <ExternalLinks githubLink={p.link} openLink={p.open} docLink={p.doc} />
               </div>
-              <h4 className="card-title">{p.title}</h4>
-              <p className="card-desc">{p.desc}</p>
-              <p className="card-tech">{splitStack(p.techStack).join(", ")}</p>
-            </article>
+              <div className="card-title">{p.title}</div>
+              <div className="card-desc">{p.desc}</div>
+              <div className="card-tech">{p.techStack}</div>
+            </div>
           </FadeInSection>
         ))}
       </ul>

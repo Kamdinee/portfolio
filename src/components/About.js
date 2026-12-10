@@ -4,10 +4,17 @@ import FadeInSection from "./FadeInSection";
 import SectionHeader from "./SectionHeader";
 import { LanguageContext } from "../LanguageContext";
 
-const STACK = [
-  { key: "about.stack.lang", items: ["HTML / CSS", "JavaScript", "PHP", "Python", "SQL"] },
-  { key: "about.stack.front", items: ["React", "Next.js", "Laravel", "Symfony", "Tailwind"] },
-  { key: "about.stack.tools", items: ["Git", "Docker", "Prisma", "Vercel", "n8n"] },
+// Uniquement des technologies maîtrisées et défendables en entretien
+const TECH_STACK = [
+  "HTML, CSS",
+  "JavaScript",
+  "PHP",
+  "Symfony",
+  "SQL (MySQL)",
+  "Git",
+  "Docker",
+  "Grafana",
+  "Prometheus, Loki",
 ];
 
 class About extends React.Component {
@@ -17,35 +24,25 @@ class About extends React.Component {
     const { t } = this.context;
 
     return (
-      <section id="about">
+      <section id="about" className="section">
         <FadeInSection>
           <SectionHeader title={t("about.title")} />
-          <div className="about-content">
-            <div className="about-description">
-              <p>
-                {t("about.p1.1")}
-                <b>{t("about.p1.bold1")}</b>
-                {t("about.p1.2")}
-                <b className="accent">{t("about.p1.bold2")}</b>
-                {t("about.p1.3")}
-                <b className="accent">{t("about.p1.bold3")}</b>
-              </p>
-              <p>{t("about.p2")}</p>
-            </div>
-
-            <aside className="about-stack" aria-label={t("about.tech")}>
-              <h3 className="about-stack-title">{t("about.tech")}</h3>
-              {STACK.map((group) => (
-                <div className="stack-group" key={group.key}>
-                  <div className="stack-label">{t(group.key)}</div>
-                  <ul className="tech-list">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+          <div className="about-description">
+            <p>
+              {t("about.p1.1")}
+              <b>{t("about.p1.bold1")}</b>
+              {t("about.p1.2")}
+              <b className="accent">{t("about.p1.bold2")}</b>
+              {t("about.p1.3")}
+              <b className="accent">{t("about.p1.bold3")}</b>
+            </p>
+            <p>{t("about.tech")}</p>
+            <ul className="arrow-list tech-stack">
+              {TECH_STACK.map((tech) => (
+                <li key={tech}>{tech}</li>
               ))}
-            </aside>
+            </ul>
+            <p>{t("about.p2")}</p>
           </div>
         </FadeInSection>
       </section>

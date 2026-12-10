@@ -1,13 +1,10 @@
 import React from "react";
 
-/* En-tête de section façon "/ titre" + filet, avec un lien optionnel à droite. */
-export default function SectionHeader({ title, action }) {
+/* Titre de section + trait, comme sur le design d'origine. */
+export default function SectionHeader({ title }) {
   return (
-    <div className={`section-header ${action ? "has-action" : ""}`}>
-      <h2 className="section-title">
-        <span className="section-slash">/</span> {title}
-      </h2>
-      {action}
+    <div className="section-header">
+      <h2 className="section-title">{title}</h2>
     </div>
   );
 }

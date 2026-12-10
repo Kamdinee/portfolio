@@ -13,15 +13,12 @@ const JobList = () => {
       jobTitle: t("exp.yab.title"),
       duration: t("exp.yab.duration"),
       desc: [1, 2, 3, 4, 5].map((n) => t(`exp.yab.desc${n}`)),
-      stack: ["Next.js", "Tailwind", "Docker", "Prisma", "Neon", "Vercel", "Clerk"],
     },
     {
       company: "Miratlas",
-      logo: "/assets/logomiratlas.png",
       jobTitle: t("exp.mir.title"),
       duration: t("exp.mir.duration"),
       desc: [1, 2, 3, 4].map((n) => t(`exp.mir.desc${n}`)),
-      stack: ["Laravel", "Tailwind", "Grafana", "Docker", "API REST"],
     },
   ];
 
@@ -66,22 +63,14 @@ const JobList = () => {
         aria-labelledby={`job-tab-${active}`}
         key={active}
       >
-        {job.logo && <img className="joblist-logo" src={job.logo} alt={job.company} />}
         <h3 className="joblist-heading">
           <span className="joblist-job-title">{job.jobTitle} </span>
           <span className="joblist-job-company">{job.company}</span>
         </h3>
         <div className="joblist-duration">{job.duration}</div>
-        <ul className="job-description">
+        <ul className="arrow-list job-description">
           {job.desc.map((item, i) => (
             <li key={i}>{item}</li>
-          ))}
-        </ul>
-        <ul className="chip-list job-stack">
-          {job.stack.map((s) => (
-            <li className="chip" key={s}>
-              {s}
-            </li>
           ))}
         </ul>
       </div>

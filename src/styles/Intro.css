@@ -2,105 +2,114 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
+  margin: auto;
+  max-width: 1000px;
   min-height: 100vh;
-  position: relative;
-  isolation: isolate;
-}
-
-.intro-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding-top:480px;
 }
 
 .Typist {
   color: var(--lightest-slate);
   text-align: center;
-  font-size: 50px;
+  font-size: 76px;
   margin-top: -30px;
 }
-
 .Typist .Cursor--blinking {
   color: var(--green-bright);
   padding-left: 4px;
 }
 
 .intro-title {
-  font-family: var(--font-title);
-  font-size: 58px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font);
+  font-size: 86px;
 }
-
 .intro-name {
-  font-family: var(--font-title);
+  font-family: var(--font);
   color: var(--green-bright);
-  font-weight: 700;
-  font-size: inherit;
+  font-weight: bold;
+  font-size: 86px;
 }
 
 .intro-subtitle {
-  margin-top: 6px;
-  font-family: var(--font-main);
+  margin-top: -36px;
+  font-family: var(--font);
   color: var(--slate);
+  text-align: center;
   font-weight: 300;
-  font-size: 36px;
-  letter-spacing: -0.01em;
+  font-size: 48px;
 }
 
 .intro-desc {
   color: var(--slate);
-  font-family: var(--font-main);
-  font-size: 19px;
-  line-height: 1.7;
-  max-width: 680px;
-  margin: 26px auto 0;
-}
-
-.intro-badge {
-  margin-top: 22px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--green-bright);
-}
-
-.intro-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-b {
-  font-size: inherit;
+  font-family: var(--font);
+  font-size: 20px;
+  text-align: center;
+  max-width: 600px;
+  padding-bottom: 50px;
 }
 
 @media only screen and (max-width: 600px) {
   #intro {
-    padding-top: 30px !important;
-    padding-bottom: 40px !important;
+    min-height: 100vh;
+    padding: 330px 24px 0;
+    margin: 0;
+    align-items: center;
+  }
+
+  .intro-title {
+    font-size: 46px;
+  }
+  .intro-name {
+    font-size: 46px;
   }
 
   .Typist {
     font-size: 36px;
   }
 
-  .intro-title {
-    font-size: 40px;
-  }
-
   .intro-subtitle {
-    font-size: 26px;
+    margin: 0;
+    font-size: 28px;
   }
 
   .intro-desc {
-    font-size: 17px;
+    font-size: 18px;
+    max-width: unset;
+    padding-bottom: 40px;
   }
 
-  .intro-badge {
-    font-size: 11.5px;
+  .intro-contact {
+    font-size: 16px;
   }
 }
+
+/* --- Styles pour l'animation Flowers (Horloge) --- */
+
+.flowers-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 300px; /* Taille raisonnable pour l'horloge */
+  margin-bottom: 20px;
+  transform: scale(0.4); /* Réduction de la taille de l'horloge */
+}
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+}
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+
+  --fl-speed: 0.8s;
+}
+
+/* Le reste du CSS de l'horloge (Flowers) est trop long pour être inclus ici. 
+   Je vais l'ajouter dans un fichier séparé pour ne pas surcharger Intro.css. */

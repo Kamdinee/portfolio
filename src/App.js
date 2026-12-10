@@ -4,7 +4,7 @@ import Experience from "./components/Experience";
 import About from "./components/About";
 import Degrees from "./components/Degrees";
 import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
 import { LanguageProvider } from "./LanguageContext";
 import "./App.css";
@@ -22,7 +22,7 @@ function App() {
           <Degrees />
           <Experience />
           <Projects />
-          <Contact />
+          <Credits />
         </main>
       </div>
     </LanguageProvider>

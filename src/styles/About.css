@@ -1,28 +1,18 @@
-#about {
-  min-height: 50vh;
-}
-
-.about-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 72px;
-  align-items: start;
-}
-
 .about-description {
-  font-family: var(--font-main);
+  font-family: var(--font);
   color: var(--slate);
-  font-size: 19px;
-  line-height: 1.8;
+  max-width: 650px;
+  font-size: 22px;
+  line-height: 1.5;
 }
 
 .about-description p {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
 }
 
 .about-description b {
   font-size: inherit;
-  font-weight: 600;
+  font-weight: bold;
   color: var(--lightest-slate);
 }
 
@@ -30,62 +20,23 @@
   color: var(--green-bright);
 }
 
-/* Colonne technologies (à la place de la photo du design d'origine) */
-.about-stack {
-  font-family: var(--font-main);
-}
-
-.about-stack-title {
-  font-family: var(--font-title);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--lightest-slate);
-  margin: 0 0 20px;
-}
-
-.stack-group + .stack-group {
-  margin-top: 20px;
-}
-
-.stack-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--light-slate);
-  margin-bottom: 8px;
-}
-
-.tech-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.tech-stack {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 16px;
+  grid-template-columns: repeat(3, minmax(160px, 210px));
+  gap: 6px 10px;
+  margin: 0 0 24px !important;
 }
 
-.tech-list li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 16px;
-  color: var(--slate);
-}
-
-.tech-list li::before {
-  content: "▹";
-  position: absolute;
-  left: 0;
-  color: var(--green-bright);
-}
-
-@media only screen and (max-width: 900px) {
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+.tech-stack li {
+  font-size: 18px;
 }
 
 @media only screen and (max-width: 600px) {
   .about-description {
-    font-size: 17px;
+    font-size: 19px;
+  }
+
+  .tech-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
