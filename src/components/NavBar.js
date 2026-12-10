@@ -22,7 +22,7 @@ class NavBar extends React.Component {
 
   render() {
     const { open } = this.state;
-    const { t, lang, toggleLang } = this.context;
+    const { t } = this.context;
 
     return (
       <header className="navbar-top">
@@ -61,14 +61,6 @@ class NavBar extends React.Component {
             >
               <LinkedInIcon style={{ fontSize: 21 }} />
             </a>
-            <button
-              type="button"
-              className="lang-btn"
-              onClick={toggleLang}
-              title={lang === "fr" ? "Switch to English" : "Passer en français"}
-            >
-              {lang === "fr" ? "EN" : "FR"}
-            </button>
             <button
               type="button"
               className="burger"

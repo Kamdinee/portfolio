@@ -7,9 +7,9 @@ import "../styles/Degrees.css";
 
 const DEGREES = [
   { id: "iut", logo: "/assets/logoiut.png", contain: true, place: "IUT Nancy-Charlemagne — Nancy, France" },
-  { id: "chopin", logo: "/assets/logochopin.jpeg", place: "Lycée Frédéric Chopin — Nancy, France" },
-  { id: "idmc", logo: "/assets/logoidmc.jpg", place: "Institut des Sciences du Digital (IDMC) — Nancy, France" },
-  { id: "bac", place: "Lycée Jacques Callot — Nancy, France" },
+  { id: "chopin", logo: "/assets/logochopin.jpeg", place: "Frédéric Chopin High School — Nancy, France" },
+  { id: "idmc", logo: "/assets/logoidmc.jpg", place: "Institute of Digital Sciences (IDMC) — Nancy, France" },
+  { id: "bac", place: "Jacques Callot High School — Nancy, France" },
 ];
 
 export default function Degrees() {

@@ -40,7 +40,7 @@ export default function Projects() {
     {
       title: "Omori Weather",
       desc: t("proj.omo.desc"),
-      techStack: "Electron, API Météo, HTML/CSS/JS",
+      techStack: "Electron, Weather API, HTML/CSS/JS",
       link: "https://github.com/Kamdinee/omori-weather",
     },
     {
