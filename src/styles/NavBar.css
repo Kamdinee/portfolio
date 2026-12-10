@@ -67,14 +67,13 @@
     margin-left: auto;
   }
 
+  /* Burger discret : trois traits fins, couleur du texte secondaire */
   .burger {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    width: 24px;
-    height: 24px;
-    margin-left: 10px;
+    display: block;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    margin-left: 4px;
     padding: 0;
     background: none;
     border: none;
@@ -82,30 +81,66 @@
   }
 
   .burger span {
-    display: block;
-    height: 2px;
-    width: 100%;
-    background-color: var(--lightest-slate);
+    position: absolute;
+    left: 10px;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 1px;
+    background-color: var(--light-slate);
+    transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
   }
 
+  .burger span:nth-child(1) {
+    top: 12px;
+  }
+  .burger span:nth-child(2) {
+    top: 17px;
+  }
+  .burger span:nth-child(3) {
+    top: 22px;
+  }
+
+  .burger:hover span,
+  .burger.is-open span {
+    background-color: var(--green-bright);
+  }
+
+  /* Ouvert : les traits forment une croix */
+  .burger.is-open span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .burger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger.is-open span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  /* Menu déroulant sous la barre */
   .navbar-links {
-    display: none;
     position: absolute;
     top: var(--nav-height);
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
-    padding: 4px 15px 12px;
+    padding: 4px 15px 14px;
     background-color: var(--navy);
     border-bottom: 1px solid var(--lightest-navy);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
   .navbar-links.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 
   .navbar-links a {
-    font-size: 19px;
+    font-size: 17px;
+    padding: 9px 8px;
   }
 }

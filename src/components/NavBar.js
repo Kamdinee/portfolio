@@ -20,12 +20,31 @@ class NavBar extends React.Component {
 
   close = () => this.setState({ open: false });
 
+  componentDidMount() {
+    document.addEventListener("keydown", this.onKey);
+    document.addEventListener("click", this.onOutside);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener("keydown", this.onKey);
+    document.removeEventListener("click", this.onOutside);
+  }
+
+  // Ferme le menu mobile avec Échap ou en cliquant en dehors
+  onKey = (e) => {
+    if (e.key === "Escape") this.close();
+  };
+
+  onOutside = (e) => {
+    if (this.state.open && !e.target.closest(".navbar-top")) this.close();
+  };
+
   render() {
     const { open } = this.state;
     const { t } = this.context;
 
     return (
-      <header className="navbar-top">
+      <header className={`navbar-top ${open ? "menu-open" : ""}`}>
         <div className="navbar-inner">
           <a href="#intro" className="navbar-brand-kam" onClick={this.close}>
             Kam
@@ -63,8 +82,8 @@ class NavBar extends React.Component {
             </a>
             <button
               type="button"
-              className="burger"
-              aria-label="Menu"
+              className={`burger ${open ? "is-open" : ""}`}
+              aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="nav-links"
               onClick={() => this.setState({ open: !open })}
