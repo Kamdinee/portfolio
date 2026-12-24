@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import SearchIcon from "@material-ui/icons/Search";
 import ProjectCard from "../components/ProjectCard";
-import TreeMark from "../components/TreeMark";
+import LeafMark from "../components/LeafMark";
 import projects from "../data/projects";
 
 export default function ProjectsPage() {
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
   return (
     <div>
       <h1 className="page-title">
-        <TreeMark size={20} /> Projects
+        <LeafMark size={20} /> Projects
       </h1>
       <label className="search">
         <SearchIcon style={{ fontSize: 18 }} />

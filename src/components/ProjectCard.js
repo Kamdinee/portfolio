@@ -22,10 +22,7 @@ export default function ProjectCard({ project }) {
   return (
     <Link to={`/projects/${project.slug}`} className="card">
       <Cover project={project} />
-      <div className="card-meta">
-        <span className="card-title">{project.title}</span>
-        <span className="card-context">{project.context}</span>
-      </div>
+      <span className="card-title">{project.title}</span>
     </Link>
   );
 }

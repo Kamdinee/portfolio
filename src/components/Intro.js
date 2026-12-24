@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Leaves from "./Leaves";
+import { chime } from "../sound";
 
 /*
   Intro shown once per visit: leaves fall over a soft light while the page comes out of a blur.
@@ -40,7 +41,10 @@ export default function Intro() {
       <div className="intro-light" />
       <Leaves mode="fall" active={playing} count={46} duration={DURATION} />
       {playing && (
-        <button type="button" className="intro-skip" onClick={() => setPlaying(false)}>
+        <button type="button" className="intro-skip" onClick={() => {
+            chime();
+            setPlaying(false);
+          }}>
           Skip
         </button>
       )}

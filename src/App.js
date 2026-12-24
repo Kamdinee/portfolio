@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetail from "./pages/ProjectDetail";
 import Journey from "./pages/Journey";
+import { installInterfaceSounds } from "./sound";
 import "./styles/site.css";
 
 function ScrollToTop() {
@@ -19,6 +20,7 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation();
+  useEffect(() => installInterfaceSounds(), []);
   return (
     <div className="site">
       <ScrollToTop />

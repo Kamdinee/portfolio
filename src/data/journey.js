@@ -18,6 +18,7 @@ const journey = {
     {
       title: "Front-end Developer Intern",
       org: "Miratlas",
+      logo: "/assets/logos/miratlas.png",
       place: "Space industry",
       date: "May 2025 – Jul 2025",
       summary: "Customer dashboard for a sky observation system.",
@@ -33,6 +34,7 @@ const journey = {
     {
       title: "BUT Computer Science, 3rd year",
       org: "IUT Nancy-Charlemagne",
+      logo: "/assets/logos/iut.png",
       place: "Nancy, France",
       date: "Sep 2026 – today",
       summary: "Web & Mobile Development track (DWM).",
@@ -43,6 +45,7 @@ const journey = {
     {
       title: "BTS SIO, SLAM option",
       org: "Lycée Frédéric Chopin",
+      logo: "/assets/logos/chopin.png",
       place: "Nancy, France",
       date: "Sep 2024 – May 2026",
       summary: "Software solutions and business applications.",
@@ -50,7 +53,8 @@ const journey = {
     },
     {
       title: "Bachelor's programme MIASHS",
-      org: "IDMC, Université de Lorraine",
+      org: "IDMC",
+      logo: "/assets/logos/idmc.png",
       place: "Nancy, France",
       date: "Sep 2021 – Jan 2023",
       summary: "Maths and computer science applied to social sciences.",

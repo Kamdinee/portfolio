@@ -9,7 +9,7 @@ const projects = [
     context: "Internship · Full-stack",
     tagline: "A charity website that turns advertising revenue into donations.",
     cover: "/assets/yabonlapub.png",
-    accent: "#e85d75",
+    accent: "#c4704f",
     stack: ["Next.js", "Tailwind", "Docker", "Prisma", "Neon", "Vercel", "Clerk"],
     links: {
       github: "https://github.com/cyrille33000/site-yabonlapub",
@@ -28,7 +28,7 @@ const projects = [
     context: "Internship · Front-end",
     tagline: "A customer dashboard for SkyMonitor, a sky observation system.",
     cover: "/assets/miratlas.png",
-    accent: "#4f8cff",
+    accent: "#8a9bb5",
     stack: ["Laravel", "Tailwind", "Grafana", "Docker", "REST API"],
     links: {
       doc: "/assets/miratlas.pdf",
@@ -46,7 +46,7 @@ const projects = [
     context: "BTS SIO · Team project",
     tagline: "The data administration website of the MJC Agora youth club.",
     cover: "/assets/agoraweb.png",
-    accent: "#64ffda",
+    accent: "#b98a4e",
     stack: ["Symfony", "PHP", "Doctrine"],
     links: {
       github: "https://github.com/Lavarice/Mission4/tree/sprint54",
@@ -64,7 +64,7 @@ const projects = [
     context: "BTS SIO · Mobile",
     tagline: "The mobile companion of Agora, built for the MJC Agora.",
     cover: null,
-    accent: "#9b7bff",
+    accent: "#9c6b8e",
     stack: ["Android Studio", "JavaScript", "Metro"],
     links: {
       github: "https://github.com/MartinLe0/AgoraMobile",
@@ -81,7 +81,7 @@ const projects = [
     context: "Personal project",
     tagline: "A weather widget where the characters react to the weather.",
     cover: null,
-    accent: "#f2b84b",
+    accent: "#d4a04c",
     stack: ["Electron", "Weather API", "HTML / CSS / JS"],
     links: {
       github: "https://github.com/Kamdinee/omori-weather",
@@ -97,7 +97,7 @@ const projects = [
     context: "BTS SIO · Web",
     tagline: "A platform that connects students and companies for internships.",
     cover: null,
-    accent: "#3ecf8e",
+    accent: "#7f9a5e",
     stack: ["PHP", "JavaScript", "MySQL"],
     links: {
       doc: "/assets/stageconnect.pdf",
@@ -113,7 +113,7 @@ const projects = [
     context: "Team challenge",
     tagline: "An immersive virtual reality world built in a few days.",
     cover: null,
-    accent: "#ff7a59",
+    accent: "#c0623f",
     stack: ["PHP", "MySQL", "A-Frame"],
     links: {
       github: "https://github.com/flanOcaramel/Challenge2eVR",

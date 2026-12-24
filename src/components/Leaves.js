@@ -1,19 +1,26 @@
 import React, { useEffect, useRef } from "react";
+import { LEAF_PATH, STEM_PATH } from "./leafShape";
 
 /*
-  Mint leaves drawn on a canvas.
+  Autumn ivy leaves drawn on a canvas, in the colours of the current theme.
   mode="fall"  : leaves drift down from the top (intro).
   mode="burst" : leaves rise from the bottom edge and fade out (end of page).
 */
-const COLORS = ["#64ffda", "#3ddbb5", "#a7ffee", "#1fbf9a", "#c8fff2"];
+const PALETTES = {
+  dark: ["#d9a066", "#c27a45", "#e8c08a", "#a9683f", "#8f9a5b"],
+  light: ["#b5703f", "#8c5a3c", "#d29a5c", "#6f7a42", "#c98b52"],
+};
+const theme = () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+let leafPath = null;
+let stemPath = null;
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function makeLeaf(w, h, mode) {
-  const size = 6 + Math.random() * 12;
+function makeLeaf(w, h, mode, colors) {
+  const size = 8 + Math.random() * 12;
   return {
     x: Math.random() * w,
     y: mode === "fall" ? -20 - Math.random() * h * 0.35 : h + 10 + Math.random() * 60,
@@ -23,30 +30,29 @@ function makeLeaf(w, h, mode) {
     vr: (Math.random() - 0.5) * 0.05,
     sway: Math.random() * Math.PI * 2,
     size,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    color: colors[Math.floor(Math.random() * colors.length)],
     life: 1,
   };
 }
 
 function drawLeaf(ctx, l) {
+  if (!leafPath) {
+    leafPath = new Path2D(LEAF_PATH);
+    stemPath = new Path2D(STEM_PATH);
+  }
   ctx.save();
   ctx.translate(l.x, l.y);
   ctx.rotate(l.rot);
-  ctx.globalAlpha = Math.max(0, l.life) * 0.9;
+  const k = (l.size * 2) / 100; // the path lives in a 100 × 100 grid
+  ctx.scale(k, k);
+  ctx.translate(-50, -47);
+  ctx.globalAlpha = Math.max(0, l.life) * 0.92;
   ctx.fillStyle = l.color;
-  ctx.beginPath();
-  // leaf: two arcs meeting at the tips
-  ctx.moveTo(0, -l.size);
-  ctx.quadraticCurveTo(l.size * 0.75, 0, 0, l.size);
-  ctx.quadraticCurveTo(-l.size * 0.75, 0, 0, -l.size);
-  ctx.fill();
-  ctx.globalAlpha *= 0.5;
-  ctx.strokeStyle = "#0a192f";
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
-  ctx.moveTo(0, -l.size * 0.8);
-  ctx.lineTo(0, l.size * 0.8);
-  ctx.stroke();
+  ctx.fill(leafPath);
+  ctx.strokeStyle = l.color;
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  ctx.stroke(stemPath);
   ctx.restore();
 }
 
@@ -70,7 +76,8 @@ export default function Leaves({ mode = "fall", active = true, count = 40, durat
     resize();
     window.addEventListener("resize", resize);
 
-    const leaves = Array.from({ length: count }, () => makeLeaf(w, h, mode));
+    const colors = PALETTES[theme()];
+    const leaves = Array.from({ length: count }, () => makeLeaf(w, h, mode, colors));
     const start = performance.now();
     let frame;
 

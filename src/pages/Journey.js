@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import TreeMark from "../components/TreeMark";
+import LeafMark from "../components/LeafMark";
 import journey from "../data/journey";
 
 /* Each entry is one line; clicking it reveals the details. */
@@ -16,8 +16,17 @@ function Entry({ item }) {
         aria-expanded={hasMore ? open : undefined}
         disabled={!hasMore}
       >
-        <span className="entry-title">
-          {item.title} <span className="entry-org">· {item.org}</span>
+        <span className="entry-main">
+          {item.logo ? (
+            <img className="entry-logo" src={item.logo} alt="" />
+          ) : (
+            <span className="entry-logo entry-logo-letter" aria-hidden="true">
+              {item.org.charAt(0)}
+            </span>
+          )}
+          <span className="entry-title">
+            {item.title} <span className="entry-org">· {item.org}</span>
+          </span>
         </span>
         <span className="entry-date">{item.date}</span>
       </button>
@@ -44,7 +53,7 @@ export default function Journey() {
   return (
     <div>
       <h1 className="page-title">
-        <TreeMark size={20} /> Journey
+        <LeafMark size={20} /> Journey
       </h1>
       <h2 className="list-head">Experience</h2>
       <ul className="entries">
