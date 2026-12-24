@@ -1,32 +1,18 @@
-// Studies and professional experience, newest first.
+// Studies and professional experience, newest first. Plain text only.
 const journey = {
   experience: [
     {
       title: "Full-stack Developer Intern",
       org: "Yabonlapub",
-      place: "Charity",
-      date: "Jan 2026 – Feb 2026",
-      summary: "Redesign and securing of a charity website.",
-      details: [
-        "Visual and ergonomic redesign with Next.js and Tailwind.",
-        "Docker infrastructure and automated production deployments on Vercel.",
-        "Secured the Neon database managed through Prisma.",
-        "Admin panel, authentication and email sending with Clerk.",
-      ],
+      date: "Jan – Feb 2026",
+      text: "Redesigned and secured a charity's website: new interface in Next.js and Tailwind, Docker setup, automated deployments, a protected database and an admin panel with authentication.",
       project: "yabonlapub",
     },
     {
       title: "Front-end Developer Intern",
       org: "Miratlas",
-      logo: "/assets/logos/miratlas.png",
-      place: "Space industry",
-      date: "May 2025 – Jul 2025",
-      summary: "Customer dashboard for a sky observation system.",
-      details: [
-        "Front-end interfaces and an SSO dashboard with Tailwind.",
-        "Grafana integration and API-driven data visualisation.",
-        "Docker, Laravel and agile teamwork.",
-      ],
+      date: "May – Jul 2025",
+      text: "Built the customer dashboard of a sky observation system: front-end interfaces, single sign-on, and data visualisation through Grafana and the company's API.",
       project: "miratlas",
     },
   ],
@@ -34,40 +20,31 @@ const journey = {
     {
       title: "BUT Computer Science, 3rd year",
       org: "IUT Nancy-Charlemagne",
-      logo: "/assets/logos/iut.png",
-      place: "Nancy, France",
-      date: "Sep 2026 – today",
-      summary: "Web & Mobile Development track (DWM).",
-      details: [
-        "Looking for a 12-week end-of-studies internship from April 12, 2027, around Nancy.",
-      ],
+      date: "2026 – today",
+      text: "Bachelor's level (Bac+3), Web and Mobile Development track. Looking for a 12-week internship from April 12, 2027, around Nancy.",
     },
     {
       title: "BTS SIO, SLAM option",
       org: "Lycée Frédéric Chopin",
-      logo: "/assets/logos/chopin.png",
-      place: "Nancy, France",
-      date: "Sep 2024 – May 2026",
-      summary: "Software solutions and business applications.",
-      details: [],
+      date: "2024 – 2026",
+      text: "Two-year higher technician's diploma (Bac+2) in software development and business applications.",
     },
     {
-      title: "Bachelor's programme MIASHS",
-      org: "IDMC",
-      logo: "/assets/logos/idmc.png",
-      place: "Nancy, France",
-      date: "Sep 2021 – Jan 2023",
-      summary: "Maths and computer science applied to social sciences.",
-      details: [],
+      title: "Licence MIASHS",
+      org: "IDMC, Université de Lorraine",
+      date: "2021 – 2023",
+      text: "Mathematics and computer science applied to the social sciences.",
     },
     {
-      title: "General Baccalaureate",
+      title: "Baccalauréat",
       org: "Lycée Jacques Callot",
-      place: "Nancy, France",
       date: "2018 – 2021",
-      summary: "Mathematics and life & earth sciences.",
-      details: [],
+      text: "Mathematics and life and earth sciences.",
     },
+  ],
+  certifications: [
+    { title: "Java: Object-Oriented Programming", org: "Codecademy" },
+    { title: "Learn Bash Scripting", org: "Codecademy" },
   ],
 };
 

@@ -63,7 +63,7 @@ const projects = [
     year: "2025",
     context: "BTS SIO · Mobile",
     tagline: "The mobile companion of Agora, built for the MJC Agora.",
-    cover: null,
+    cover: "/assets/covers/agora-mobile.jpg",
     accent: "#9c6b8e",
     stack: ["Android Studio", "JavaScript", "Metro"],
     links: {
@@ -96,7 +96,7 @@ const projects = [
     year: "2024",
     context: "BTS SIO · Web",
     tagline: "A platform that connects students and companies for internships.",
-    cover: null,
+    cover: "/assets/covers/stageconnect.jpg",
     accent: "#7f9a5e",
     stack: ["PHP", "JavaScript", "MySQL"],
     links: {
@@ -112,7 +112,7 @@ const projects = [
     year: "2025",
     context: "Team challenge",
     tagline: "An immersive virtual reality world built in a few days.",
-    cover: null,
+    cover: "/assets/covers/challenge-vr.jpg",
     accent: "#c0623f",
     stack: ["PHP", "MySQL", "A-Frame"],
     links: {

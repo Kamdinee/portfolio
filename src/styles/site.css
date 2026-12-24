@@ -472,69 +472,24 @@ a {
 }
 
 .entry {
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 
+.entry:last-child {
+  border-bottom: none;
+}
+
 .entry-head {
-  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  padding: 0;
-  background: none;
-  border: none;
-  text-align: left;
-  font-family: var(--font);
   font-size: 18px;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.entry-head:disabled {
-  cursor: default;
-}
-
-.entry-head:not(:disabled):hover .entry-title {
-  color: var(--accent);
-}
-
-.entry-main {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-/* small, quiet logos of the places */
-.entry-logo {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  object-fit: contain;
-  background: var(--surface);
-  padding: 2px;
-}
-
-.entry-logo-letter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--muted);
 }
 
 .entry-title {
   font-weight: bold;
-  transition: color 0.2s ease;
-}
-
-.entry-org {
-  font-weight: normal;
-  color: var(--muted);
 }
 
 .entry-date {
@@ -543,25 +498,16 @@ a {
   color: var(--faint);
 }
 
-.entry-summary {
-  margin: 2px 0 0 32px;
+.entry-org {
   font-size: 16px;
-  color: var(--faint);
+  color: var(--muted);
 }
 
-.entry-more {
-  margin: 10px 0 0 32px;
+.entry-text {
+  margin: 6px 0 0;
   font-size: 16px;
-  animation: page-in 0.3s ease both;
-}
-
-.entry-more ul {
-  margin: 0 0 8px;
-  padding-left: 18px;
-}
-
-.entry-more li::marker {
-  color: var(--accent);
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ---------- Footer + end-of-page leaves ---------- */
@@ -710,8 +656,7 @@ body.intro-playing .footer {
   html {
     scroll-behavior: auto;
   }
-  .page,
-  .entry-more {
+  .page {
     animation: none;
   }
   .cover img {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { LEAF_PATH, STEM_PATH } from "./leafShape";
+import { LEAF_PATH, STEM_PATH, VEIN_PATH } from "./leafShape";
 
 /*
   Autumn ivy leaves drawn on a canvas, in the colours of the current theme.
@@ -7,12 +7,14 @@ import { LEAF_PATH, STEM_PATH } from "./leafShape";
   mode="burst" : leaves rise from the bottom edge and fade out (end of page).
 */
 const PALETTES = {
-  dark: ["#d9a066", "#c27a45", "#e8c08a", "#a9683f", "#8f9a5b"],
-  light: ["#b5703f", "#8c5a3c", "#d29a5c", "#6f7a42", "#c98b52"],
+  // autumn only: rust, ochre, gold, chestnut
+  dark: ["#c0622f", "#d98a3d", "#a8432a", "#e2b04f", "#8c4a2b", "#d9a066"],
+  light: ["#b0532a", "#c97a32", "#93391f", "#c99a3a", "#7a3f24", "#a5603a"],
 };
 const theme = () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 let leafPath = null;
 let stemPath = null;
+let veinPath = null;
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -39,20 +41,27 @@ function drawLeaf(ctx, l) {
   if (!leafPath) {
     leafPath = new Path2D(LEAF_PATH);
     stemPath = new Path2D(STEM_PATH);
+    veinPath = new Path2D(VEIN_PATH);
   }
   ctx.save();
   ctx.translate(l.x, l.y);
   ctx.rotate(l.rot);
   const k = (l.size * 2) / 100; // the path lives in a 100 × 100 grid
   ctx.scale(k, k);
-  ctx.translate(-50, -47);
+  ctx.translate(-50, -50);
   ctx.globalAlpha = Math.max(0, l.life) * 0.92;
   ctx.fillStyle = l.color;
   ctx.fill(leafPath);
   ctx.strokeStyle = l.color;
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 6;
   ctx.lineCap = "round";
   ctx.stroke(stemPath);
+  if (l.size > 11) {
+    ctx.globalAlpha *= 0.35;
+    ctx.strokeStyle = "#1b1612";
+    ctx.lineWidth = 2.5;
+    ctx.stroke(veinPath);
+  }
   ctx.restore();
 }
 

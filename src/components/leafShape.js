@@ -1,3 +1,4 @@
-// Ivy leaf drawn for the site (100 × 100 grid): blade + stem.
-export const LEAF_PATH = "M52 5 C59.1 13.1 60.9 22.6 60 33 C71.7 28.3 82.1 31.2 92 38 C87.7 47.0 80.2 52.0 71 55 C76.9 61.0 77.7 68.2 76 76 C65.3 75.8 57.0 70.7 50 63 C44.5 72.7 35.6 76.3 25 77 C23.3 69.2 25.6 62.4 30 56 C18.9 54.1 12.3 46.9 8 37 C17.9 30.2 28.7 29.6 40 32 C38.6 20.6 43.7 12.1 52 5Z";
-export const STEM_PATH = "M50 60 Q48 78 41 95";
+// Ivy leaf drawn for the site (100 × 100 grid): five shallow lobes, heart-shaped base.
+export const LEAF_PATH = "M50 5 Q62.5 12.9 67 27 Q81.8 27.3 93 37 Q89.8 48.3 79 53 Q86.8 61.6 85 73 Q65.9 73.8 50 63 Q34.1 73.8 15 73 Q13.2 61.6 21 53 Q10.2 48.3 7 37 Q18.2 27.3 33 27 Q37.5 12.9 50 5Z";
+export const STEM_PATH = "M50 63 Q49 80 43 96";
+export const VEIN_PATH = "M50 63 L50 14 M50 50 L84 38 M50 50 L16 38 M50 58 L78 70 M50 58 L22 70";
