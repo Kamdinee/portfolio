@@ -1,36 +1,39 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { Switch, Route, Redirect, useLocation } from "react-router-dom";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 import Intro from "./components/Intro";
-import Experience from "./components/Experience";
-import About from "./components/About";
-import Degrees from "./components/Degrees";
-import Projects from "./components/Projects";
-import Veilles from "./components/Veilles";
-import EpreuveE5 from "./components/EpreuveE5";
-import NavBar from "./components/NavBar";
-import TopBar from "./components/TopBar";
-import { LanguageProvider } from "./LanguageContext";
-import "./App.css";
-import "./styles/Global.css";
-import "rsuite/dist/styles/rsuite-default.css";
+import Home from "./pages/Home";
+import ProjectsPage from "./pages/ProjectsPage";
+import ProjectDetail from "./pages/ProjectDetail";
+import Journey from "./pages/Journey";
+import "./styles/site.css";
 
-function App() {
-  return (
-    <LanguageProvider>
-      <div className="App">
-        <TopBar />
-        <NavBar></NavBar>
-        <div id="content">
-          <Intro></Intro>
-          <About></About>
-          <Degrees></Degrees>
-          <Experience></Experience>
-          <Projects></Projects>
-          <Veilles></Veilles>
-          <EpreuveE5></EpreuveE5>
-        </div>
-      </div>
-    </LanguageProvider>
-  );
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
 }
 
-export default App;
+export default function App() {
+  const { pathname } = useLocation();
+  return (
+    <div className="site">
+      <ScrollToTop />
+      <Intro />
+      <Nav />
+      <main className="page" key={pathname}>
+        <Switch>
+          <Route exact path="/" component={Home} />
+          <Route exact path="/projects" component={ProjectsPage} />
+          <Route path="/projects/:slug" component={ProjectDetail} />
+          <Route path="/journey" component={Journey} />
+          <Redirect to="/" />
+        </Switch>
+      </main>
+      <Footer />
+    </div>
+  );
+}
