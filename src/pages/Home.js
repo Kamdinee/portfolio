@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import FractalTree from "../components/FractalTree";
+import LilyMark from "../components/LilyMark";
 import ProjectCard from "../components/ProjectCard";
 import projects from "../data/projects";
 
@@ -11,10 +11,10 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <div className="home-tree">
-          <FractalTree />
-        </div>
-        <h1 className="name">kamdine.</h1>
+        <LilyMark size={76} animate className="hero-lily" />
+        <h1 className="name">
+          kamdine<span className="dot">.</span>
+        </h1>
         <p className="tagline">and i code sometimes.</p>
         <p className="bio">
           Computer Science student at <span className="hl">IUT Nancy-Charlemagne</span>, previously at{" "}

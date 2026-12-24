@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Sun, Moon, Volume2, VolumeX } from "lucide-react";
-import LeafMark from "./LeafMark";
-import { isSoundOn, setSoundOn } from "../sound";
+import { Sun, Moon } from "lucide-react";
+import LilyMark from "./LilyMark";
 
 const currentTheme = () =>
   document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 
+/* Fixed navigation: follows the scroll; the current page sits in a small pill. */
 export default function Nav() {
   const [theme, setTheme] = useState(currentTheme);
-  const [sound, setSound] = useState(isSoundOn);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -19,19 +18,14 @@ export default function Nav() {
       /* ignore */
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f5eee3" : "#1b1612");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f4f5" : "#191919");
   }, [theme]);
-
-  const toggleSound = () => {
-    setSoundOn(!sound);
-    setSound(!sound);
-  };
 
   return (
     <header className="nav">
       <div className="nav-inner">
         <Link to="/" className="nav-logo" aria-label="Home">
-          <LeafMark size={24} />
+          <LilyMark size={28} />
         </Link>
         <nav className="nav-links">
           <NavLink to="/projects">Projects</NavLink>
@@ -47,15 +41,6 @@ export default function Nav() {
             title={theme === "dark" ? "Light theme" : "Dark theme"}
           >
             {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={toggleSound}
-            aria-label={sound ? "Turn sound off" : "Turn sound on"}
-            title={sound ? "Sound on" : "Sound off"}
-          >
-            {sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
           </button>
         </nav>
       </div>

@@ -1,19 +1,19 @@
 import React, { useEffect, useRef } from "react";
-import { LEAF_PATH, STEM_PATH, VEIN_PATH } from "./leafShape";
+import { LEAF_PATH, VEIN_PATH } from "./leafShape";
 
 /*
-  Autumn ivy leaves drawn on a canvas, in the colours of the current theme.
+  Long, slender leaves drawn on a canvas, in the reds of the current theme.
+  They tumble as they fall (the width follows a cosine, like a leaf turning in the air).
   mode="fall"  : leaves drift down from the top (intro).
   mode="burst" : leaves rise from the bottom edge and fade out (end of page).
 */
 const PALETTES = {
-  // autumn only: rust, ochre, gold, chestnut
-  dark: ["#c0622f", "#d98a3d", "#a8432a", "#e2b04f", "#8c4a2b", "#d9a066"],
-  light: ["#b0532a", "#c97a32", "#93391f", "#c99a3a", "#7a3f24", "#a5603a"],
+  // same harmony as before: one bright red, darker wines, a soft pink, a pale ember
+  dark: ["#e5484d", "#c81e25", "#8e1b2c", "#f28482", "#ff6b5b", "#5c1018"],
+  light: ["#d1242b", "#a4161a", "#7a1020", "#e5737a", "#e84a3c", "#4a0d14"],
 };
 const theme = () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 let leafPath = null;
-let stemPath = null;
 let veinPath = null;
 
 const reducedMotion = () =>
@@ -22,14 +22,16 @@ const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function makeLeaf(w, h, mode, colors) {
-  const size = 8 + Math.random() * 12;
+  const size = 9 + Math.random() * 12;
   return {
     x: Math.random() * w,
     y: mode === "fall" ? -20 - Math.random() * h * 0.35 : h + 10 + Math.random() * 60,
     vx: (Math.random() - 0.5) * 0.6,
     vy: mode === "fall" ? 1.4 + Math.random() * 1.8 : -(3 + Math.random() * 4.5),
     rot: Math.random() * Math.PI * 2,
-    vr: (Math.random() - 0.5) * 0.05,
+    vr: (Math.random() - 0.5) * 0.04,
+    flip: Math.random() * Math.PI * 2,
+    vf: 0.03 + Math.random() * 0.05,
     sway: Math.random() * Math.PI * 2,
     size,
     color: colors[Math.floor(Math.random() * colors.length)],
@@ -40,25 +42,22 @@ function makeLeaf(w, h, mode, colors) {
 function drawLeaf(ctx, l) {
   if (!leafPath) {
     leafPath = new Path2D(LEAF_PATH);
-    stemPath = new Path2D(STEM_PATH);
     veinPath = new Path2D(VEIN_PATH);
   }
   ctx.save();
   ctx.translate(l.x, l.y);
   ctx.rotate(l.rot);
   const k = (l.size * 2) / 100; // the path lives in a 100 × 100 grid
-  ctx.scale(k, k);
+  const turn = Math.cos(l.flip);
+  ctx.scale(k * (0.4 + 0.6 * Math.abs(turn)), k);
   ctx.translate(-50, -50);
-  ctx.globalAlpha = Math.max(0, l.life) * 0.92;
+  // the back of the leaf is a little darker
+  ctx.globalAlpha = Math.max(0, l.life) * (turn > 0 ? 0.92 : 0.7);
   ctx.fillStyle = l.color;
   ctx.fill(leafPath);
-  ctx.strokeStyle = l.color;
-  ctx.lineWidth = 6;
-  ctx.lineCap = "round";
-  ctx.stroke(stemPath);
   if (l.size > 11) {
-    ctx.globalAlpha *= 0.35;
-    ctx.strokeStyle = "#1b1612";
+    ctx.globalAlpha *= 0.4;
+    ctx.strokeStyle = "#111";
     ctx.lineWidth = 2.5;
     ctx.stroke(veinPath);
   }
@@ -99,6 +98,7 @@ export default function Leaves({ mode = "fall", active = true, count = 40, durat
         l.x += l.vx + Math.sin(l.sway) * 0.6;
         l.y += l.vy;
         l.rot += l.vr;
+        l.flip += l.vf;
         if (mode === "burst") {
           l.vy *= 0.985; // slows down as it rises
           if (t > duration * 0.45) l.life -= 0.012;

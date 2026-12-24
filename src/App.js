@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Switch, Route, Redirect, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
-import Footer from "./components/Footer";
+import EndOfPage from "./components/EndOfPage";
 import Intro from "./components/Intro";
 import Home from "./pages/Home";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -13,7 +13,7 @@ import "./styles/site.css";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
   return null;
 }
@@ -35,7 +35,7 @@ export default function App() {
           <Redirect to="/" />
         </Switch>
       </main>
-      <Footer />
+      <EndOfPage />
     </div>
   );
 }

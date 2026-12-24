@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import LeafMark from "../components/LeafMark";
+import LilyMark from "../components/LilyMark";
 import journey from "../data/journey";
 
 function Entry({ item }) {
@@ -45,7 +45,7 @@ export default function Journey() {
   return (
     <div>
       <h1 className="page-title">
-        <LeafMark size={20} /> Journey
+        <LilyMark size={22} /> Journey
       </h1>
       <Group title="Experience" items={journey.experience} />
       <Group title="Education" items={journey.education} />

@@ -3,29 +3,12 @@
   - tick  : hovering a link or a button (very quiet, wooden)
   - pop   : clicking
   - chime : the intro
-  The visitor can turn them off; the choice is remembered.
+  No toggle: visitors can mute the tab from the browser.
 */
 let ctx = null;
 let lastTick = 0;
 
-export const isSoundOn = () => {
-  try {
-    return localStorage.getItem("sound") !== "off";
-  } catch (e) {
-    return true;
-  }
-};
-
-export const setSoundOn = (on) => {
-  try {
-    localStorage.setItem("sound", on ? "on" : "off");
-  } catch (e) {
-    /* ignore */
-  }
-};
-
 function audio() {
-  if (!isSoundOn()) return null;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   if (!ctx) ctx = new AC();
