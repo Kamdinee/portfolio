@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Sun, Moon } from "lucide-react";
 import LilyMark from "./LilyMark";
+import { themeSwitch } from "../sound";
 
 const currentTheme = () =>
   document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -36,7 +37,12 @@ export default function Nav() {
           <button
             type="button"
             className="icon-btn"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            data-own-sound
+            onClick={() => {
+              const next = theme === "dark" ? "light" : "dark";
+              themeSwitch(next === "light");
+              setTheme(next);
+            }}
             aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
             title={theme === "dark" ? "Light theme" : "Dark theme"}
           >

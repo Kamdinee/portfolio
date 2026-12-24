@@ -2,14 +2,16 @@ import React from "react";
 import { Link } from "react-router-dom";
 import LilyMark from "../components/LilyMark";
 import ProjectCard from "../components/ProjectCard";
+import LycorisField from "../components/LycorisField";
 import projects from "../data/projects";
 
-const FEATURED = ["yabonlapub", "miratlas", "agora-web"];
+const FEATURED = ["omori-weather", "miratlas", "agora-web"];
 
 export default function Home() {
   const featured = FEATURED.map((s) => projects.find((p) => p.slug === s));
   return (
     <div className="home">
+      <LycorisField />
       <section className="hero">
         <LilyMark size={76} animate className="hero-lily" />
         <h1 className="name">
