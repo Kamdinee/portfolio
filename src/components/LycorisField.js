@@ -4,17 +4,18 @@ import { FLOWER_COLORS, paintLycoris, paintPetal, rng } from "./lycorisPaint";
 
 /*
   Living background of the home page (inspired by a field of red spider lilies).
-  Semi-transparent blooms float on the sides at three depths: big and blurred in front,
-  sharp in the middle, small and hazy far away. They drift, turn slowly and follow the scroll
-  at different speeds. Moving the pointer (or a finger) over a flower makes it sway away,
+  Discreet, semi-transparent blooms grow along the sides at three depths: big and blurred in front,
+  sharp in the middle, small and hazy far away. After the intro they appear one by one: a thin stem
+  grows in from the edge of the screen, then the flower opens. They drift, turn slowly and follow
+  the scroll at different speeds. Moving the pointer (or a finger) over a flower makes it sway away,
   spin and let go of a few petals; a few loose petals also drift across now and then.
   The canvas never catches clicks: the page stays fully usable.
 */
 const DEPTHS = [
   // size range (px), opacity, blur (0..1), parallax factor
-  { min: 170, max: 250, alpha: 0.36, blur: 1, parallax: 0.35 },
-  { min: 86, max: 128, alpha: 0.68, blur: 0, parallax: 0.18 },
-  { min: 40, max: 62, alpha: 0.42, blur: 0.4, parallax: 0.08 },
+  { min: 150, max: 220, alpha: 0.2, blur: 1, parallax: 0.35 },
+  { min: 80, max: 120, alpha: 0.42, blur: 0, parallax: 0.18 },
+  { min: 38, max: 58, alpha: 0.28, blur: 0.4, parallax: 0.08 },
 ];
 const SPRITE = 256;
 
@@ -100,8 +101,12 @@ function layout(w, h, count) {
       pulse: 0,
       phase: r() * Math.PI * 2,
       seed: 0.05 + ((i * 0.137) % 0.9),
+      side,
+      bloomAt: 300 + i * 420 + r() * 300, // ms after the intro: they appear one after the other
+      stemDrop: 90 + r() * 140,
       alpha: d.alpha * (wide ? 1 : 0.7),
       touched: 0,
+      open: 0,
     });
   }
   // far flowers are drawn first, near ones last
@@ -180,7 +185,7 @@ export default function LycorisField() {
       flowers.forEach((f) => {
         const fy = f.hy + f.y - scroll * DEPTHS[f.depth].parallax;
         const fx = f.hx + f.x;
-        if (Math.hypot(e.clientX - fx, e.clientY - fy) < f.size * 0.45) {
+        if (f.open > 0.5 && Math.hypot(e.clientX - fx, e.clientY - fy) < f.size * 0.45) {
           f.kick += 0.09;
           f.pulse = 1;
           dropPetals(f, 6, fx, fy);
@@ -200,7 +205,48 @@ export default function LycorisField() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     let ambient = 0;
+    let born = null; // time at which the intro ended
+    const easeOutBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const stemColor = () => (mode === "light" ? "rgba(122, 16, 32, 0.35)" : "rgba(170, 40, 50, 0.4)");
+
+    /* stem from the side edge to the flower, drawn up to `g` (0..1) */
+    const drawStem = (f, cx, cy, g, alpha) => {
+      const ex = f.side < 0 ? -12 : w + 12;
+      const ey = cy + f.stemDrop;
+      const c1x = ex + (cx - ex) * 0.25;
+      const c1y = ey - 10;
+      const c2x = cx - (cx - ex) * 0.15;
+      const c2y = cy + f.stemDrop * 0.55;
+      const n = 22;
+      const steps = Math.max(1, Math.round(n * g));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = stemColor();
+      ctx.lineWidth = Math.max(1, f.size * 0.022);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for (let k = 0; k <= steps; k += 1) {
+        const u = k / n;
+        const v = 1 - u;
+        const x = v * v * v * ex + 3 * v * v * u * c1x + 3 * v * u * u * c2x + u * u * u * cx;
+        const y = v * v * v * ey + 3 * v * v * u * c1y + 3 * v * u * u * c2y + u * u * u * cy;
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
     const draw = (t) => {
+      if (born === null) {
+        if (document.body.classList.contains("intro-playing")) {
+          ctx.clearRect(0, 0, w, h);
+          return;
+        }
+        born = reduce ? -1e9 : t;
+      }
+      const age = t - born;
       ctx.clearRect(0, 0, w, h);
       const scroll = window.scrollY;
       const fade = mode === "light" ? 0.75 : 1;
@@ -214,7 +260,7 @@ export default function LycorisField() {
         const fy0 = baseY + Math.cos(t * 0.0003 + f.phase) * 12;
         const cx = fx0 + f.x;
         const cy = fy0 + f.y;
-        if (pointer.active && !reduce) {
+        if (pointer.active && !reduce && f.open > 0.3) {
           const dx = cx - pointer.x;
           const dy = cy - pointer.y;
           const dist = Math.hypot(dx, dy);
@@ -241,17 +287,26 @@ export default function LycorisField() {
         f.kick *= 0.96;
         f.rot += f.spin + f.kick;
         f.pulse *= 0.93;
-        if (cy < -f.size || cy > h + f.size) continue;
-        const s = f.size * (1 + 0.12 * Math.sin(f.pulse * Math.PI));
+        if (cy < -f.size - f.stemDrop || cy > h + f.size) continue;
+        // growth: the stem comes in first, then the flower opens
+        const life = age - f.bloomAt;
+        if (life <= 0) continue;
+        const gStem = clamp01(life / 900);
+        const gOpen = clamp01((life - 650) / 1300);
+        f.open = gOpen;
+        if (f.depth > 0) drawStem(f, cx, cy, gStem, f.alpha * fade * 0.9);
+        if (gOpen <= 0) continue;
+        const grow = easeOutBack(gOpen);
+        const s = f.size * grow * (1 + 0.12 * Math.sin(f.pulse * Math.PI));
         ctx.save();
-        ctx.globalAlpha = f.alpha * fade;
+        ctx.globalAlpha = f.alpha * fade * Math.min(1, gOpen * 1.6);
         ctx.translate(cx, cy);
-        ctx.rotate(f.rot);
+        ctx.rotate(f.rot - (1 - gOpen) * 1.2); // unfurls as it opens
         ctx.drawImage(f.sprite, -s / 2, -s / 2, s, s);
         ctx.restore();
       }
       // a loose petal drifts across now and then
-      if (!reduce && t - ambient > 2600 && petals.length < 30) {
+      if (!reduce && age > 1500 && t - ambient > 1500 && petals.length < 40) {
         ambient = t;
         const colors = FLOWER_COLORS[mode].petals;
         petals.push({
@@ -261,7 +316,7 @@ export default function LycorisField() {
           vy: 0.5 + Math.random() * 0.5,
           rot: Math.random() * Math.PI * 2,
           vr: (Math.random() - 0.5) * 0.03,
-          len: 12 + Math.random() * 10,
+          len: 11 + Math.random() * 11,
           color: colors[Math.floor(Math.random() * colors.length)],
           life: 1,
           sway: Math.random() * Math.PI * 2,

@@ -15,19 +15,15 @@ const projects = [
     accent: "#d64045",
     facts: [
       ["Role", "Full-stack developer intern"],
-      ["Team", "Other interns, weekly meeting with the head of the association"],
+      ["When", "January – February 2026"],
     ],
     stack: ["Next.js", "Tailwind", "PostgreSQL (Neon)", "Prisma", "NextAuth", "Clerk", "Docker", "Vercel"],
     links: {
       github: "https://github.com/cyrille33000/site-yabonlapub",
-      doc: "/assets/yabonlapub.pdf",
     },
     body: [
-      "Yabonlapub is a non-profit association that works like an ad network: visitors choose a charity, use the site (small games for now), and all the advertising revenue they generate goes to the charity they picked.",
-      "The site had been passed from one intern to the next. I kept the existing stack (Next.js 15, PostgreSQL on Neon through Prisma, Tailwind, NextAuth, Docker, automatic deployments on Vercel) so that whoever comes after me can pick it up without starting over.",
-      "Most visitors are on their phone, so my first job was to make the whole site responsive and to improve the existing games. I then rebuilt sign-up and login, with one form per profile (individual, charity, sponsor), hashed passwords and stricter password rules.",
-      "I also built an admin panel so the head of the association, who is not technical, can add, edit and delete accounts himself, an about page with a donation module, and password-reset emails with Clerk. The rest of the time went into the bugs he sent me every week.",
-      "The work was organised with GitHub, a Trello board and a weekly in-person meeting. The first version of the site is now online.",
+      "Yabonlapub is a non-profit association that works like an ad network: visitors choose a charity, play small games on the site, and the advertising revenue they generate goes to the charity they picked.",
+      "I took the site over from previous interns and brought it to its first public version: a layout that works on phones, new sign-up and login with one profile per type of account, an admin panel so the head of the association can manage accounts himself, a donation page and password-reset emails. The internship ran from January to February 2026.",
     ],
     gallery: [
       { src: "/assets/projects/yabonlapub/signup.jpg", caption: "Sign-up, with one form per type of account" },
@@ -49,20 +45,15 @@ const projects = [
       ["When", "May – July 2025"],
     ],
     stack: ["Laravel", "Tailwind", "Grafana", "Docker", "REST API"],
-    links: {
-      doc: "/assets/miratlas.pdf",
-    },
+    links: {},
     body: [
-      "Miratlas is a company of about twenty people near Aix-en-Provence. It measures how light travels through the atmosphere (clouds, absorption, turbulence) with SkyMonitors installed around the world, to help communication between the Earth and space.",
-      "Customers had a lot of data and two separate sites to read it, each with its own login. My mission was to build a customer dashboard with a single sign-on that brings both together, plus a summary of each customer's SkyMonitor.",
-      "I started from wireframes, learned to work with the company's API and tried a cookie-based single sign-on. I then built the interfaces with Tailwind, embedded the Grafana dashboards and displayed the latest images captured by each SkyMonitor.",
-      "It was my first experience with Docker, Laravel and an agile team, on a product where the interface had to stay simple for people who mostly want their data.",
+      "Miratlas measures how light travels through the atmosphere (clouds, absorption, turbulence) with SkyMonitors installed around the world, to help communication between the Earth and space.",
+      "Their customers read their data on two separate sites, each with its own login. I built a customer dashboard with a single sign-on that brings both together, embeds the Grafana dashboards and shows the latest images captured by each SkyMonitor. It was also my first time with Laravel, Docker and an agile team.",
     ],
     gallery: [
       { src: "/assets/projects/miratlas/dashboard.jpg", caption: "The customer dashboard: instruments and latest images" },
       { src: "/assets/projects/miratlas/grafana.jpg", caption: "Grafana dashboards for the weather and sky data" },
       { src: "/assets/projects/miratlas/allsky.jpg", caption: "Browsing the all-sky images" },
-      { src: "/assets/projects/miratlas/wireframe.jpg", caption: "The first wireframe" },
     ],
   },
   {

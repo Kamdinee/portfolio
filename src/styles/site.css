@@ -163,7 +163,7 @@ a {
   width: 100%;
   max-width: var(--col);
   margin: 0 auto;
-  padding: 36px 0 96px;
+  padding: 36px 0 72px;
   animation: page-in 0.5s ease both;
 }
 
@@ -254,8 +254,8 @@ a {
 .lycoris-rays {
   position: absolute;
   inset: 0;
-  background: radial-gradient(45% 45% at 50% -5%, rgba(229, 72, 77, 0.14), transparent 70%),
-    repeating-conic-gradient(from 160deg at 50% -8%, rgba(255, 140, 125, 0.03) 0deg 3deg, transparent 3deg 11deg);
+  background: radial-gradient(45% 45% at 50% -5%, rgba(229, 72, 77, 0.06), transparent 70%),
+    repeating-conic-gradient(from 160deg at 50% -8%, rgba(255, 140, 125, 0.014) 0deg 3deg, transparent 3deg 11deg);
   -webkit-mask-image: radial-gradient(70% 75% at 50% 0%, #000 25%, transparent 75%);
   mask-image: radial-gradient(70% 75% at 50% 0%, #000 25%, transparent 75%);
   animation: rays-breathe 9s ease-in-out infinite alternate;
@@ -805,16 +805,77 @@ a {
   color: var(--muted);
 }
 
-/* ---------- End of page: no footer, just the rising leaves ---------- */
-.end-marker {
-  height: 1px;
+/* ---------- Footer: line, name, email ---------- */
+.footer {
+  position: relative;
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 0 0 42px;
 }
 
-.burst-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
+.footer-line {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+
+.footer-line path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.footer-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.footer-sign {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--faint);
+}
+
+.footer-mail {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Inline logos ---------- */
+.inline-logo,
+.org-logo {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  border-radius: 4px;
+  object-fit: contain;
+  vertical-align: -3px;
+}
+
+.org-logo-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pill);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bio + .bio {
+  margin-top: 12px;
+}
+
+.bio .hl,
+.bio .ul {
+  white-space: nowrap;
 }
 
 /* ---------- Leaves canvas ---------- */
@@ -842,8 +903,8 @@ a {
 .intro-light {
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 55% at 85% 0%, rgba(229, 72, 77, 0.2), transparent 70%),
-    repeating-conic-gradient(from 200deg at 85% 0%, rgba(229, 72, 77, 0.05) 0deg 4deg, transparent 4deg 12deg);
+  background: radial-gradient(60% 55% at 85% 0%, rgba(229, 72, 77, 0.07), transparent 70%),
+    repeating-conic-gradient(from 200deg at 85% 0%, rgba(229, 72, 77, 0.018) 0deg 4deg, transparent 4deg 12deg);
   -webkit-mask-image: radial-gradient(80% 80% at 85% 0%, #000 30%, transparent 75%);
   mask-image: radial-gradient(80% 80% at 85% 0%, #000 30%, transparent 75%);
 }
@@ -871,14 +932,16 @@ a {
 }
 
 .page,
-.nav {
-  transition: filter 1s ease, opacity 1s ease;
+.nav,
+.footer {
+  transition: filter 1.2s ease, opacity 1.2s ease;
 }
 
 body.intro-playing .page,
-body.intro-playing .nav {
-  filter: blur(10px);
-  opacity: 0.35;
+body.intro-playing .nav,
+body.intro-playing .footer {
+  filter: blur(8px);
+  opacity: 0.3;
 }
 
 /* ---------- Small screens ---------- */
@@ -888,7 +951,8 @@ body.intro-playing .nav {
   }
 
   .nav-inner,
-  .page {
+  .page,
+  .footer {
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -961,4 +1025,9 @@ body.intro-playing .nav {
 
 [data-theme="light"] .intro-light {
   opacity: 0.6;
+}
+
+/* softer leaves during the intro */
+.intro .leaves {
+  opacity: 0.7;
 }

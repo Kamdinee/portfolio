@@ -10,7 +10,16 @@ function Entry({ item }) {
         <span className="entry-title">{item.title}</span>
         {item.date && <span className="entry-date">{item.date}</span>}
       </div>
-      <div className="entry-org">{item.org}</div>
+      <div className="entry-org">
+        {item.logo ? (
+          <img className="org-logo" src={item.logo} alt="" width="16" height="16" />
+        ) : (
+          <span className="org-logo org-logo-letter" aria-hidden="true">
+            {item.org.charAt(0)}
+          </span>
+        )}
+        {item.org}
+      </div>
       {item.text && (
         <p className="entry-text">
           {item.text}

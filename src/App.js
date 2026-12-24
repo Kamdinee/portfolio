@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Switch, Route, Redirect, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
-import EndOfPage from "./components/EndOfPage";
+import Footer from "./components/Footer";
 import Intro from "./components/Intro";
 import Home from "./pages/Home";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -35,7 +35,7 @@ export default function App() {
           <Redirect to="/" />
         </Switch>
       </main>
-      <EndOfPage />
+      <Footer />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import ProjectCard from "../components/ProjectCard";
 import LycorisField from "../components/LycorisField";
 import projects from "../data/projects";
 
-const FEATURED = ["omori-weather", "miratlas", "agora-web"];
+const FEATURED = ["miratlas", "agora-web", "omori-weather"];
 
 export default function Home() {
   const featured = FEATURED.map((s) => projects.find((p) => p.slug === s));
@@ -19,11 +19,22 @@ export default function Home() {
         </h1>
         <p className="tagline">and i code sometimes.</p>
         <p className="bio">
-          Computer Science student at <span className="hl">IUT Nancy-Charlemagne</span>, previously at{" "}
-          <Link to="/projects/miratlas" className="ul">Miratlas</Link> and{" "}
-          <Link to="/projects/yabonlapub" className="ul">Yabonlapub</Link>.
-          <br />
-          Looking for an internship from April 12, 2027.
+          I'm a computer science student in my third year at{" "}
+          <span className="hl">
+            <img className="inline-logo" src="/assets/logos/iut.png" alt="" width="16" height="16" />
+            IUT Nancy-Charlemagne
+          </span>
+          , in the web and mobile track. Before that I did a BTS in software development, and I built a customer
+          dashboard for a sky observation company at{" "}
+          <Link to="/projects/miratlas" className="ul">
+            <img className="inline-logo" src="/assets/logos/miratlas.png" alt="" width="16" height="16" />
+            Miratlas
+          </Link>
+          .
+        </p>
+        <p className="bio">
+          I mostly build websites, from the back end to the interface, and I learn the rest one project at a time.
+          I'm looking for a 12‑week internship from April 12, 2027, around Nancy.
         </p>
       </section>
 
