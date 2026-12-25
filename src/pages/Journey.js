@@ -3,37 +3,26 @@ import { Link } from "react-router-dom";
 import LilyMark from "../components/LilyMark";
 import journey from "../data/journey";
 
-function Entry({ item }) {
-  return (
-    <li className="entry">
-      <div className="entry-head">
-        <span className="entry-title">{item.title}</span>
-        {item.date && <span className="entry-date">{item.date}</span>}
-      </div>
-      <div className="entry-org">
-        {item.logo ? (
-          <img className="org-logo" src={item.logo} alt="" width="16" height="16" />
-        ) : (
-          <span className="org-logo org-logo-letter" aria-hidden="true">
-            {item.org.charAt(0)}
-          </span>
-        )}
-        {item.org}
-      </div>
-      {item.text && (
-        <p className="entry-text">
-          {item.text}
-          {item.project && (
-            <>
-              {" "}
-              <Link to={`/projects/${item.project}`} className="ul">
-                See the project
-              </Link>
-            </>
-          )}
-        </p>
+function Box({ item }) {
+  const inner = (
+    <>
+      {item.logo ? (
+        <img className="box-logo" src={item.logo} alt="" width="40" height="40" />
+      ) : (
+        <span className="box-logo box-logo-letter" aria-hidden="true">
+          {item.org.charAt(0)}
+        </span>
       )}
-    </li>
+      <span className="box-name">{item.org}</span>
+      <span className="box-title">{item.title}</span>
+    </>
+  );
+  return item.project ? (
+    <Link to={`/projects/${item.project}`} className="box is-link">
+      {inner}
+    </Link>
+  ) : (
+    <div className="box">{inner}</div>
   );
 }
 
@@ -41,11 +30,11 @@ function Group({ title, items }) {
   return (
     <section className="journey-group">
       <h2 className="list-head">{title}</h2>
-      <ul className="entries">
+      <div className="boxes">
         {items.map((e) => (
-          <Entry key={e.title + e.org} item={e} />
+          <Box key={e.org + e.title} item={e} />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -56,9 +45,8 @@ export default function Journey() {
       <h1 className="page-title">
         <LilyMark size={22} /> Journey
       </h1>
-      <Group title="Experience" items={journey.experience} />
+      <Group title="Internships" items={journey.internships} />
       <Group title="Education" items={journey.education} />
-      <Group title="Certifications" items={journey.certifications} />
     </div>
   );
 }
