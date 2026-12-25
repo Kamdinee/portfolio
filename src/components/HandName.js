@@ -4,13 +4,13 @@ import HANDWRITING from "./handwriting";
 /*
   "kamdine" written by hand: a pen follows the centre line of each letter, stroke after stroke,
   and reveals the letter underneath (each letter is masked by its own pen strokes).
-  The red dot lands at the end. Starts when `start` becomes true; shows the whole word at once
-  if the visitor prefers reduced motion.
+  The red dot lands at the end, then `onDone` is called. `instant` finishes the word at once (Skip);
+  so does the reduced motion setting.
 */
 const DURATION = 2300; // ms for the whole word
 const LIFT = 0.035; // short pause between letters, as a share of the word
 
-export default function HandName({ start }) {
+export default function HandName({ instant, onDone }) {
   const svgRef = useRef(null);
 
   useEffect(() => {
@@ -29,8 +29,7 @@ export default function HandName({ start }) {
       });
       svg.classList.add("is-done");
     };
-    if (!start) return undefined;
-    if (reduce) {
+    if (reduce || instant) {
       showAll();
       return undefined;
     }
@@ -50,9 +49,9 @@ export default function HandName({ start }) {
     const total = acc;
     const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2) * 0.35 + x * 0.65;
     let frame = 0;
-    const t0 = performance.now();
+    const t0 = performance.now() + 350;
     const step = (now) => {
-      const k = Math.min(1, (now - t0) / DURATION);
+      const k = Math.max(0, Math.min(1, (now - t0) / DURATION));
       const T = ease(k) * total;
       paths.forEach((p, i) => {
         const [from, len] = timeline[i];
@@ -60,11 +59,14 @@ export default function HandName({ start }) {
         p.style.strokeDashoffset = `${len - shown}`;
       });
       if (k < 1) frame = requestAnimationFrame(step);
-      else svg.classList.add("is-done");
+      else {
+        svg.classList.add("is-done");
+        if (onDone) onDone();
+      }
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [start]);
+  }, [instant, onDone]);
 
   const { viewBox, letters, dot } = HANDWRITING;
   return (

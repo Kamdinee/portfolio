@@ -3,7 +3,7 @@
   - tick  : hovering a link or a button outside the navbar (very quiet, wooden)
   - pop   : clicking
   - chime : the intro
-  - themeSwitch : the theme button (a soft rising or falling bell)
+  - themeSwitch : the theme button (two marimba notes, up or down)
   - mew   : the little cat on the Omori page
   No toggle: visitors can mute the tab from the browser.
 */
@@ -56,11 +56,16 @@ export function chime() {
   tone(587.3, { start: 0.18, dur: 1.1, gain: 0.035, type: "sine" });
 }
 
-/* Theme button: a soft, low "dop" — two warm notes, gently up (to light) or down (to dark). */
+/*
+  Theme button: a wooden marimba in the middle register, two quick notes,
+  up (to light) or down (to dark). The short high partial is the tap of the mallet.
+*/
 export function themeSwitch(toLight) {
-  const notes = toLight ? [196, 246.9] : [246.9, 196];
+  const notes = toLight ? [349.2, 466.2] : [466.2, 349.2];
   notes.forEach((f, i) => {
-    tone(f, { start: i * 0.09, dur: 0.32, gain: 0.05, type: "sine" });
+    const start = i * 0.085;
+    tone(f, { start, dur: 0.42, gain: 0.16, type: "sine" });
+    tone(f * 4, { start, dur: 0.07, gain: 0.035, type: "sine" });
   });
 }
 
@@ -79,6 +84,7 @@ export function installInterfaceSounds() {
     if (t && !t.closest(".nav") && !t.contains(e.relatedTarget)) tick();
   };
   const down = (e) => {
+    audio(); // the first press unlocks the sound, so that first click is already heard
     const t = isTarget(e.target);
     // elements with their own sound (theme button, cat) are left alone
     if (t && !t.hasAttribute("data-own-sound")) pop();

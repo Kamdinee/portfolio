@@ -13,7 +13,14 @@ function Box({ item }) {
           {item.org.charAt(0)}
         </span>
       )}
-      <span className="box-name">{item.org}</span>
+      <span className="box-name">
+        {item.org}
+        {item.project && (
+          <svg className="box-stroke" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2 5.2 C 18 2.6, 34 3.2, 52 4.4 S 84 5.6, 98 2.8" />
+          </svg>
+        )}
+      </span>
       <span className="box-title">{item.title}</span>
     </>
   );

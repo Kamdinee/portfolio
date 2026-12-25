@@ -45,7 +45,9 @@ const projects = [
       ["When", "May – July 2025"],
     ],
     stack: ["Laravel", "Tailwind", "Grafana", "Docker", "REST API"],
-    links: {},
+    links: {
+      visit: "https://miratlas.com/",
+    },
     body: [
       "Miratlas measures how light travels through the atmosphere (clouds, absorption, turbulence) with SkyMonitors installed around the world, to help communication between the Earth and space.",
       "Their customers read their data on two separate sites, each with its own login. I built a customer dashboard with a single sign-on that brings both together, embeds the Grafana dashboards and shows the latest images captured by each SkyMonitor. It was also my first time with Laravel, Docker and an agile team.",

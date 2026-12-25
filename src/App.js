@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { Switch, Route, Redirect, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import Intro from "./components/Intro";
 import Home from "./pages/Home";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -24,7 +23,6 @@ export default function App() {
   return (
     <div className="site">
       <ScrollToTop />
-      <Intro />
       <Nav />
       <main className="page" key={pathname}>
         <Switch>
