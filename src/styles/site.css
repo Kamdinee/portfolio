@@ -266,9 +266,7 @@ a {
   mask-repeat: no-repeat;
   -webkit-mask-position: 0 0%;
   mask-position: 0 0%;
-  transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px));
-  transition: -webkit-mask-position 4.2s cubic-bezier(0.25, 0.6, 0.2, 1), mask-position 4.2s cubic-bezier(0.25, 0.6, 0.2, 1),
-    transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: -webkit-mask-position 4.2s cubic-bezier(0.25, 0.6, 0.2, 1), mask-position 4.2s cubic-bezier(0.25, 0.6, 0.2, 1);
 }
 
 .lycoris-bg.is-grown .lycoris-side {
@@ -276,18 +274,10 @@ a {
   mask-position: 0 100%;
 }
 
-.lycoris-shiver,
-.lycoris-shiver img {
+.lycoris-side img {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.lycoris-shiver {
-  transform-origin: 100% 100%;
-}
-
-.lycoris-shiver img {
   object-fit: contain;
   object-position: right bottom;
   transform-origin: 100% 100%;
@@ -300,29 +290,6 @@ a {
   }
   to {
     transform: rotate(0.7deg);
-  }
-}
-
-/* touching a flower: a short shiver */
-.lycoris-side.is-rustling .lycoris-shiver {
-  animation: lycoris-shiver 0.7s ease-out;
-}
-
-@keyframes lycoris-shiver {
-  0% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-1.1deg);
-  }
-  55% {
-    transform: rotate(0.7deg);
-  }
-  80% {
-    transform: rotate(-0.3deg);
-  }
-  100% {
-    transform: rotate(0);
   }
 }
 
@@ -354,56 +321,44 @@ a {
   margin: 0;
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
-  font-size: 54px;
+  font-size: 62px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
-.name .dot {
-  display: inline-block;
-  color: var(--accent);
+/* the name, written by hand (see HandName) */
+.hand-name {
+  display: block;
+  height: 0.812em;
+  width: auto;
+  margin: 0 auto;
+  overflow: visible;
 }
 
-/* the name writes itself: a slanted mask slides from left to right, then the dot lands */
-.name {
-  -webkit-mask-image: linear-gradient(100deg, #000 0 38%, transparent 62%);
-  mask-image: linear-gradient(100deg, #000 0 38%, transparent 62%);
-  -webkit-mask-size: 260% 100%;
-  mask-size: 260% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-
-.name.is-writing {
-  animation: name-write 1.7s cubic-bezier(0.55, 0.1, 0.35, 1) forwards;
-}
-
-.name.is-writing .dot {
+.hand-dot {
+  fill: var(--accent);
   opacity: 0;
-  animation: dot-land 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.45s forwards;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes name-write {
-  to {
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-  }
+.hand-name.is-done .hand-dot {
+  animation: dot-land 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
 }
 
 @keyframes dot-land {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.4);
+    transform: translateY(-60%) scale(0.4);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 
 .tagline {
   margin: 6px 0 22px;
@@ -872,6 +827,10 @@ a {
   margin-top: 12px;
 }
 
+.boxes-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .box {
   display: flex;
   flex-direction: column;
@@ -1069,7 +1028,7 @@ body.intro-playing .footer {
   }
 
   .name {
-    font-size: 48px;
+    font-size: 54px;
   }
 
   .detail-head {
@@ -1089,6 +1048,14 @@ body.intro-playing .footer {
   .gallery {
     grid-template-columns: 1fr;
   }
+
+  .boxes-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .boxes-3 .box:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1101,21 +1068,17 @@ body.intro-playing .footer {
   .nav-logo .lily-mark {
     transition: none;
   }
-  .lycoris-shiver img,
-  .lycoris-side.is-rustling .lycoris-shiver,
+  .lycoris-side img,
   .mewo-body.is-hopping,
   .mewo-z,
-  .name.is-writing,
-  .name.is-writing .dot {
+  .hand-name.is-done .hand-dot {
     animation: none;
+    opacity: 1;
   }
   .lycoris-side {
     transition: none;
   }
-  .name {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+
   .mewo {
     transition: none;
   }

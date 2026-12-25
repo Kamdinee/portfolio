@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
+import HandName from "../components/HandName";
 import LycorisField from "../components/LycorisField";
 import projects from "../data/projects";
 
@@ -42,8 +43,8 @@ export default function Home() {
     <div className="home">
       <LycorisField />
       <section className="hero">
-        <h1 className={`name ${ready ? "is-writing" : ""}`}>
-          kamdine<span className="dot">.</span>
+        <h1 className="name" aria-label="kamdine">
+          <HandName start={ready} />
         </h1>
         <p className="tagline">hello</p>
         <p className="bio">

@@ -30,7 +30,7 @@ function Group({ title, items }) {
   return (
     <section className="journey-group">
       <h2 className="list-head">{title}</h2>
-      <div className="boxes">
+      <div className={`boxes boxes-${items.length}`}>
         {items.map((e) => (
           <Box key={e.org + e.title} item={e} />
         ))}
