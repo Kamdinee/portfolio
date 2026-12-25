@@ -1,23 +1,51 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import LilyMark from "../components/LilyMark";
 import ProjectCard from "../components/ProjectCard";
 import LycorisField from "../components/LycorisField";
 import projects from "../data/projects";
 
 const FEATURED = ["miratlas", "agora-web", "omori-weather"];
 
+/* true once the intro is over (right away when there is no intro) */
+function useAfterIntro() {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    let mo = null;
+    let timer = null;
+    // wait a frame: the intro marks the page only once it has mounted
+    const raf = requestAnimationFrame(() => {
+      if (!document.body.classList.contains("intro-playing")) {
+        timer = setTimeout(() => setDone(true), 150);
+        return;
+      }
+      mo = new MutationObserver(() => {
+        if (!document.body.classList.contains("intro-playing")) {
+          mo.disconnect();
+          timer = setTimeout(() => setDone(true), 350);
+        }
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      if (mo) mo.disconnect();
+    };
+  }, []);
+  return done;
+}
+
 export default function Home() {
   const featured = FEATURED.map((s) => projects.find((p) => p.slug === s));
+  const ready = useAfterIntro();
   return (
     <div className="home">
       <LycorisField />
       <section className="hero">
-        <LilyMark size={76} animate className="hero-lily" />
-        <h1 className="name">
+        <h1 className={`name ${ready ? "is-writing" : ""}`}>
           kamdine<span className="dot">.</span>
         </h1>
-        <p className="tagline">and i code sometimes.</p>
+        <p className="tagline">hello</p>
         <p className="bio">
           I'm a computer science student in my third year at{" "}
           <span className="hl">

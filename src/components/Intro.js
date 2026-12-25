@@ -38,7 +38,6 @@ export default function Intro() {
 
   return (
     <div className={`intro ${playing ? "is-playing" : "is-done"}`} aria-hidden={!playing}>
-      <div className="intro-light" />
       <Leaves mode="fall" active={playing} count={46} duration={DURATION} />
       {playing && (
         <button type="button" className="intro-skip" onClick={() => {

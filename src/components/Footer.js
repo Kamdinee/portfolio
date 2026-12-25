@@ -8,7 +8,7 @@ export default function Footer() {
         <path d="M1 6 C 90 4.6, 190 5.4, 290 5 S 470 4.2, 520 5.6 S 566 6.4, 579 4.4" />
       </svg>
       <div className="footer-row">
-        <span className="footer-sign">kamdine</span>
+        <span className="footer-sign">kam</span>
         <a className="ul footer-mail" href="mailto:kamdine.hzd@gmail.com">
           kamdine.hzd@gmail.com
         </a>

@@ -56,12 +56,11 @@ export function chime() {
   tone(587.3, { start: 0.18, dur: 1.1, gain: 0.035, type: "sine" });
 }
 
-/* Theme button: three bell notes going up (to light) or down (to dark), with a soft shimmer. */
+/* Theme button: a soft, low "dop" — two warm notes, gently up (to light) or down (to dark). */
 export function themeSwitch(toLight) {
-  const notes = toLight ? [523.3, 659.3, 784] : [784, 622.3, 466.2];
+  const notes = toLight ? [196, 246.9] : [246.9, 196];
   notes.forEach((f, i) => {
-    tone(f, { start: i * 0.07, dur: 0.55, gain: 0.032, type: "sine" });
-    tone(f * 2, { start: i * 0.07, dur: 0.3, gain: 0.008, type: "triangle" });
+    tone(f, { start: i * 0.09, dur: 0.32, gain: 0.05, type: "sine" });
   });
 }
 
