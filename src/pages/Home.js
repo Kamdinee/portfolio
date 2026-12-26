@@ -14,7 +14,7 @@ const WORD = 42; // ms between two words of the presentation
 /*
   Opening, once per visit. The rest of the page stays blurred while the presentation is written:
     0 the name is written by hand
-    1 "hello" appears and the flowers are thrown in
+    1 "hello" appears and the petals start to fall
     2 the text is written, word after word
     3 everything is revealed
   "Skip" goes straight to 3. Later visits, and visitors who prefer reduced motion, start at 3.
@@ -88,7 +88,7 @@ export default function Home() {
       /* ignore */
     }
     let t = null;
-    if (step === 1) t = setTimeout(() => setStep(2), 1100);
+    if (step === 1) t = setTimeout(() => setStep(2), 700);
     if (step === 2) t = setTimeout(() => setStep(DONE), WORDS * WORD + 450);
     return () => clearTimeout(t);
   }, [step]);
@@ -96,7 +96,7 @@ export default function Home() {
 
   return (
     <div className="home">
-      <LycorisField thrown={step >= 1} grown={step === DONE} />
+      <LycorisField falling={step >= 1} grown={step === DONE} />
       <section className={`hero step-${step} ${animated ? "is-animated" : ""}`}>
         <h1 className="name" aria-label="kamdine">
           <HandName instant={animated && step === DONE} onDone={nameDone} />
