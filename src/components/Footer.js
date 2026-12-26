@@ -1,50 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
-import Leaves from "./Leaves";
+import React from "react";
 
-/* Footer: when the visitor reaches the end of a page, a few leaves rise from the bottom. */
+/* Bottom of every page: a hand-drawn line, the name, and the email for contact. */
 export default function Footer() {
-  const ref = useRef(null);
-  const { pathname } = useLocation();
-  const [burst, setBurst] = useState(0);
-
-  useEffect(() => {
-    setBurst(0); // new page: the previous page's leaves disappear
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return undefined;
-    let fired = false;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        // only when the page is long enough to have been scrolled
-        if (entry.isIntersecting && !fired && window.scrollY > 200) {
-          fired = true;
-          setBurst((b) => b + 1);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [pathname]);
-
   return (
-    <footer className="footer" ref={ref}>
-      <div className="footer-inner">
-        <span>© {new Date().getFullYear()} Kamdine Hassanzadeh</span>
-        <span className="footer-dot">·</span>
-        <span>
-          Originally based on{" "}
-          <a href="https://github.com/gazijarin/Gazi" target="_blank" rel="noopener noreferrer">
-            Gazi Jarin
-          </a>
-          's portfolio
-        </span>
+    <footer className="footer">
+      <svg className="footer-line" viewBox="0 0 580 10" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1 6 C 90 4.6, 190 5.4, 290 5 S 470 4.2, 520 5.6 S 566 6.4, 579 4.4" />
+      </svg>
+      <div className="footer-row">
+        <span className="footer-sign">kam</span>
+        <a className="ul footer-mail" href="mailto:kamdine.hzd@gmail.com">
+          kamdine.hzd@gmail.com
+        </a>
       </div>
-      {burst > 0 && (
-        <div className="burst-layer" key={burst}>
-          <Leaves mode="burst" count={46} duration={3200} />
-        </div>
-      )}
     </footer>
   );
 }

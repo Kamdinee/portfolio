@@ -1,12 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-/* Minimal project card: the image does the talking; title and context sit underneath. */
+/*
+  Minimal project card: the image does the talking, the name sits underneath.
+  On hover the image zooms in slightly. If the project has a "preview" (a GIF or short loop),
+  it fades in over the cover on hover.
+*/
 export function Cover({ project, large = false }) {
   if (project.cover) {
     return (
       <div className="cover" style={{ "--accent": project.accent }}>
-        <img src={project.cover} alt="" loading={large ? "eager" : "lazy"} />
+        <img className="cover-img" src={project.cover} alt="" loading={large ? "eager" : "lazy"} />
+        {project.preview && !large && <img className="cover-preview" src={project.preview} alt="" loading="lazy" />}
       </div>
     );
   }
@@ -22,10 +27,7 @@ export default function ProjectCard({ project }) {
   return (
     <Link to={`/projects/${project.slug}`} className="card">
       <Cover project={project} />
-      <div className="card-meta">
-        <span className="card-title">{project.title}</span>
-        <span className="card-context">{project.context}</span>
-      </div>
+      <span className="card-title">{project.title}</span>
     </Link>
   );
 }

@@ -1,42 +1,48 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import TreeMark from "../components/TreeMark";
+import LilyMark from "../components/LilyMark";
 import journey from "../data/journey";
 
-/* Each entry is one line; clicking it reveals the details. */
-function Entry({ item }) {
-  const [open, setOpen] = useState(false);
-  const hasMore = item.details.length > 0 || item.project;
-  return (
-    <li className={`entry ${open ? "is-open" : ""}`}>
-      <button
-        type="button"
-        className="entry-head"
-        onClick={() => hasMore && setOpen(!open)}
-        aria-expanded={hasMore ? open : undefined}
-        disabled={!hasMore}
-      >
-        <span className="entry-title">
-          {item.title} <span className="entry-org">· {item.org}</span>
+function Box({ item }) {
+  const inner = (
+    <>
+      {item.logo ? (
+        <img className="box-logo" src={item.logo} alt="" width="40" height="40" />
+      ) : (
+        <span className="box-logo box-logo-letter" aria-hidden="true">
+          {item.org.charAt(0)}
         </span>
-        <span className="entry-date">{item.date}</span>
-      </button>
-      <p className="entry-summary">{item.summary}</p>
-      {open && (
-        <div className="entry-more">
-          <ul>
-            {item.details.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-          {item.project && (
-            <Link to={`/projects/${item.project}`} className="ul">
-              See the project →
-            </Link>
-          )}
-        </div>
       )}
-    </li>
+      <span className="box-name">
+        {item.org}
+        {item.project && (
+          <svg className="box-stroke" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2 5.2 C 18 2.6, 34 3.2, 52 4.4 S 84 5.6, 98 2.8" />
+          </svg>
+        )}
+      </span>
+      <span className="box-title">{item.title}</span>
+    </>
+  );
+  return item.project ? (
+    <Link to={`/projects/${item.project}`} className="box is-link">
+      {inner}
+    </Link>
+  ) : (
+    <div className="box">{inner}</div>
+  );
+}
+
+function Group({ title, items }) {
+  return (
+    <section className="journey-group">
+      <h2 className="list-head">{title}</h2>
+      <div className={`boxes boxes-${items.length}`}>
+        {items.map((e) => (
+          <Box key={e.org + e.title} item={e} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -44,20 +50,10 @@ export default function Journey() {
   return (
     <div>
       <h1 className="page-title">
-        <TreeMark size={20} /> Journey
+        <LilyMark size={22} /> Journey
       </h1>
-      <h2 className="list-head">Experience</h2>
-      <ul className="entries">
-        {journey.experience.map((e) => (
-          <Entry key={e.title + e.org} item={e} />
-        ))}
-      </ul>
-      <h2 className="list-head">Education</h2>
-      <ul className="entries">
-        {journey.education.map((e) => (
-          <Entry key={e.title + e.org} item={e} />
-        ))}
-      </ul>
+      <Group title="Internships" items={journey.internships} />
+      <Group title="Education" items={journey.education} />
     </div>
   );
 }
